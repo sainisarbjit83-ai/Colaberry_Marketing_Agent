@@ -1,0 +1,28 @@
+/*
+ * Scenario testing screen: card grid, PASS / FAIL states, detail panel and isolation summary.
+ * Tokens come from styles.css; .compare comes from review.css.
+ */
+.scenario-actions { margin-bottom: 12px; }
+.scenario-tiles { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.scenario-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-bottom: 16px; }
+.scenario-card { display: flex; flex-direction: column; gap: 6px; margin: 0; border-top: 3px solid var(--line-strong); }
+.scenario-card.pass { border-top-color: var(--ok); }
+.scenario-card.fail { border-top-color: var(--bad); background: var(--bad-soft); }
+.scenario-card.selected { box-shadow: 0 0 0 2px var(--accent-line); }
+.scenario-card p { margin: 0; }
+.scenario-card .actions { margin-top: auto; padding-top: 6px; }
+.scenario-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; color: var(--heading); }
+.scenario-request { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); background: var(--surface-sunk); padding: 6px 8px; border-radius: 4px; overflow-wrap: anywhere; }
+.scenario-actual { color: var(--ink); }
+.scenario-compare { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); margin-bottom: 12px; }
+.scenario-compare p { margin: 2px 0 0; }
+.scenario-run { border: 1px solid var(--line); border-left: 4px solid #2f5f9e; border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 10px; }
+.scenario-tasks { list-style: none; padding: 0; margin: 6px 0; font-size: 12.5px; display: grid; gap: 3px; }
+.isolation-box { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 10px 12px; margin: 12px 0 8px; border: 1px solid var(--ok-line); background: var(--ok-soft); border-radius: var(--radius-sm); font-size: 13px; }
+
+@media (max-width: 900px) {
+  .scenario-grid { grid-template-columns: minmax(0, 1fr); }
+  .scenario-compare { grid-template-columns: minmax(0, 1fr); }
+  .scenario-compare .compare-arrow { display: none; }
+  .isolation-box { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

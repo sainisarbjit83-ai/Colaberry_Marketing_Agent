@@ -34,7 +34,7 @@
       ui.notice('warn', g.label, h('p', {}, `The network block patches Node's own network functions inside the server process. It is ${g.networkBlocked ? 'active now' : 'NOT active'}. Code that bypassed Node's modules could get around it, which is why it is not a production security boundary.`)),
       h('div', { class: 'grid-2' },
         ui.card('Allowed local actions', `${g.allowed.length}`, h('div', { class: 'pill-list' }, g.allowed.map((a) => h('button', { class: 'chip', onclick: () => tryAction(a) }, a))), h('p', { class: 'small' }, 'Click one to check it against the allow-list.')),
-        ui.card('Blocked actions', `${g.blocked.length}`, ui.table(['Action', 'Why it is blocked', ''], g.blocked.map((b) => h('tr', { 'data-blocked-action': b.action }, h('td', { class: 'mono' }, b.action), h('td', {}, b.reason), h('td', {}, h('button', { class: 'secondary', onclick: () => tryAction(b.action) }, 'Try it'))))))),
+        ui.card('Blocked actions', `${g.blocked.length}`, ui.table(['Action', 'Why it is blocked', ''], g.blocked.map((b) => h('tr', { 'data-blocked-action': b.action }, h('td', { class: 'mono' }, b.action), h('td', {}, b.reason), h('td', {}, h('button', { class: 'secondary', 'aria-label': `Try ${b.action} (it will be refused)`, onclick: () => tryAction(b.action) }, 'Try it'))))))),
       ui.card('More demonstrations', null, h('div', { class: 'actions' },
         h('button', { class: 'secondary', id: 'network-test', onclick: tryNetwork }, 'Prove outbound network calls are blocked'),
         h('button', { class: 'secondary', id: 'platform-test', onclick: tryPlatform }, 'Try research on an excluded platform (X)')),

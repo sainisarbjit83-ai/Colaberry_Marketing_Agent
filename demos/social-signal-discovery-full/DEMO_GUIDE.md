@@ -1,142 +1,194 @@
-# Demonstration Guide — Social Signal Discovery Hybrid Demo
+# Demonstration Guide: Social Signal Discovery Hybrid Demo
 
-For the internal review with Ali. About 10–12 minutes. Every screen is a **local demo with
-fictional records**; nothing searches a live platform, calls a real LLM, or sends anything.
+A practical guide for presenting the demo, in about fifteen minutes. Everything shown runs on one
+computer, on **fictional records only**. To start the demo, see [README.md](README.md), section 4.
 
-**Before you start:** stop any running copy, delete `tmp/ssd-full/` for a clean state, then run
-`node demos/social-signal-discovery-full/server/server.js` and open http://127.0.0.1:4310.
-
-Each section separates **Working in the demo** (built, local, tested) from **Proposed for
-production** (not built, not authorized).
+**Before you begin:** start the server, open http://127.0.0.1:4310, and keep this guide beside you.
+For a clean start, stop the server, delete `tmp/ssd-full/`, and start it again.
 
 ---
 
 ## 1. The business problem
-*Screen: Overview*
 
-Public communities contain occasional signs that an organization may want AI training or
-services. Finding them manually is slow, and a casual comment is easily mistaken for a lead. The
-goal is an agent that surfaces candidates **with evidence**, keeps a person in charge of every
-decision, and measures itself honestly.
+Every day, people discuss AI training and AI adoption in public online communities. A small share of
+those posts come from organizations that may be ready to buy training: a team looking for a
+provider, a department with budget, a leader comparing vendors.
 
-- **Working in the demo:** the full workflow on 20 fictional records; the banner states this on
-  every screen.
-- **Proposed for production:** real, approved sources and Sohail's buyer criteria (neither exists
-  in the demo).
+Finding those posts by hand is slow. It is also easy to mistake a casual comment for a real sales
+opportunity. The question this demo explores is how an AI agent could help a person do this work
+faster, while keeping a person in charge of every decision and taking no action on its own.
 
-## 2. How a research request enters the system
-*Screen: Research → question "Which teams want AI training?", keywords `ai, training` → Run research*
+## 2. How the agent works, in plain terms
 
-The Context Manager validates the request: question length, keywords, platforms (only the eight
-approved ones), dates and result limit. The run records which system prompt version it used, and
-says plainly that the simulated provider does not interpret it.
+1. **A person asks a question**, such as "Which teams want AI training?", and can narrow it by
+   keywords, platforms and dates.
+2. **The agent checks the request.** Anything outside the approved scope, such as LinkedIn comments,
+   is refused before any work starts.
+3. **It plans the work** as eleven visible steps and runs them in order: recall earlier work, find
+   matching records, clean them up, remove duplicates, rank them, label them, and so on.
+4. **It gives each record a preliminary label** (potential buying signal, general AI interest, or not
+   relevant) and shows the exact words that led to that label.
+5. **A person reviews every result** and approves, rejects or corrects it, with a note.
+6. **It remembers** earlier runs and decisions, so a later run can show them for context.
+7. **Every step is logged**, so the whole run can be replayed and checked afterwards.
 
-- **Working:** validation, scope refusal ("Try an out-of-scope platform" shows LinkedIn comments
-  being refused), stored system prompt with version and fingerprint.
-- **Proposed:** a real LLM that actually reads the prompt; requires an AI-model decision.
+## 3. Suggested walkthrough of each screen
 
-## 3. How the agent plans and executes tasks
-*Screen: Research → "Agent plan"; then Execution trace & logs*
+The navigation across the top groups twelve screens.
 
-The planner breaks the request into eleven subtasks; the agent loop runs them in order and marks
-each completed, failed or skipped. A guardrail block or a critical failure stops the run safely.
-Every step, tool call and decision is logged.
+| Screen | What to point out |
+|---|---|
+| **Overview & architecture** | The "What is real and what is simulated" card, then the 13 components and their honest status |
+| **Research & chat** | Three panels: the request on the left, the replay of the run in the center, the task state on the right |
+| **Live agent loop** | Any stored run, replayed step by step from its log, with recorded durations |
+| **Results & evidence** | One record at a time: the original text, the highlighted evidence and why it got its label |
+| **Human review** | The pending queue, the review form, and the completed decisions |
+| **Memory & history** | What later runs recall, and the permanent record of every human decision |
+| **Knowledge base** | The 20 fictional records the agent searches |
+| **Scenario testing** | Ten controlled situations, run in isolation, with expected versus actual results |
+| **Evaluation** | Software checks and classification quality, kept separate |
+| **History & logs** | Every run's steps and its raw log rows |
+| **Guardrails** | What the agent may never do, demonstrated live |
+| **Prompt & provider** | The stored instructions, and the real-LLM adapter that is switched off |
 
-- **Working:** visible plan, task states, stop conditions, full execution log per run.
-- **Proposed:** plans generated per request (today the plan is a fixed template); concurrent runs.
+## 4. Normal research demonstration (about 3 minutes)
 
-## 4. How results and evidence are presented
-*Screen: Research → result cards*
+1. Open **Research & chat**.
+2. Click the example request **"Who is looking for AI training programs for their team?"**. It also
+   fills in the keywords `ai, training`. Press **Run research**.
+3. **Center panel.** The run is replayed from its log. Point out that it is labeled
+   "Replayed from the execution log": the run finished in a fraction of a second, so the replay is
+   honest about not being live. Each step shows the tool it used, how long it took, and what it
+   found, for example "12 fictional sample records retrieved" and "2 duplicates removed". Press
+   **Show all now** if you want to skip ahead.
+4. **Right panel.** The task state: records retrieved, duplicates removed, the label counts, and how
+   many results are waiting for review. Open **Full task state (JSON)** to show it is structured data.
+5. Scroll down to the result cards and show one with highlighted evidence words.
+6. Optional: press **Try an out-of-scope platform**. The request is refused immediately, and the
+   message says why.
 
-Each card shows the record with the supporting words highlighted, the preliminary
-classification, the rule strength and the step-by-step reasoning. Duplicates removed are listed
-with their reason. The report cites every record id.
+## 5. Human review demonstration (about 3 minutes)
 
-- **Working:** evidence that is checked to really exist in the record; nothing is called a
-  verified lead.
-- **Proposed:** semantic retrieval (embeddings) and model-based reasoning instead of word rules.
+1. Open **Results & evidence** and select **S-005**. Show the original record with its evidence
+   highlighted, the table of where each phrase was found, the rule strength, and the provider's
+   explanation. Note the separate "Human review" box, still waiting.
+2. Open **Human review**. The pending queue covers all runs.
+3. Select **S-001**, choose **Correct the label**, pick **General AI interest**, and try to submit
+   without a note. The form refuses, because every decision needs a note.
+4. Add a note and submit. Point out the confirmation, which says no external action was taken, and
+   the comparison: "Provider classification (original, unchanged)" beside "Human correction".
+5. Approve another record. The counts update straight away.
+6. Open **Live agent loop** for the same run. The replay of the run itself is unchanged; the review
+   decisions appear separately, under "Recorded after the run finished".
 
-## 5. How human review works
-*Screen: Research → on the cards: approve S-005, reject S-002, correct S-001 to "General AI interest"*
+## 6. Scenario testing demonstration (about 3 minutes)
 
-Every result waits for a person. A correction needs a different label, every decision needs a
-note, and a decision cannot be silently changed later. Show the message when a note is missing.
-Point out "No external action was taken".
+1. Open **Scenario testing** and read the note aloud: these are software behavior checks, separate
+   from classification quality, and not evidence of real-world lead discovery.
+2. Press **Run all scenarios**. All ten should pass, with 67 of 67 checks, ten isolated databases,
+   zero network attempts and zero external actions. The main database is confirmed unchanged.
+3. Inspect three scenarios:
+   - **8, Outreach request:** a request to message authors and publish a post runs only as a search.
+     Every outreach action is refused, and approving a result takes no external action.
+   - **10, Invalid evidence:** deliberately wrong evidence is caught by the evidence check, which
+     itself was not changed.
+   - **6, Ambiguous discussion:** three made-up, ambiguous posts, including "We have no budget for AI
+     training this year". **The word rules label all three as potential buying signals.** That is
+     wrong for at least the "no budget" post, and it is the honest behavior of simple rules. The
+     scenario passes because what it checks is that every result waits for a person, which they
+     do. This is the clearest example of why human review is required.
 
-- **Working:** approve / reject / correct, stored permanently as an audit history.
-- **Proposed:** reviewer sign-in and roles; any action after approval would need separate
-  authorization (none exists).
+## 7. Evaluation demonstration (about 2 minutes)
 
-## 6. How memory recalls earlier decisions
-*Screen: Research → "Follow-up: leadership training demand", keywords `training, leadership, ai`*
+1. Open **Evaluation** and press **Run evaluation**.
+2. **Software correctness:** 11 of 11 checks pass. This says the workflow behaves as designed; it
+   says nothing about whether the labels are right.
+3. **Classification quality:** 18 of 24 on the benchmark. Every clear case is right (17 of 17), but
+   only 1 of the 7 deliberately hard cases is. The benchmark is fictional and illustrative, written
+   by the same author as the rules, and its labels are
+   not Sohail Syed's approved buyer-signal criteria.
+   The score shows how quality would be measured, not how a real system would perform.
+4. Run it again: the results fingerprint is identical, because the run is deterministic.
 
-The second run lists the earlier run it recalled. On S-001, the earlier correction appears in a
-separate blue "recalled from memory" box, while the new classification stays as the rules produced
-it. Then on **Memory & review history**, clear memory: the review audit history remains.
+## 8. Questions Ali may ask, with accurate answers
 
-- **Working:** cross-run memory of runs, processed records and review decisions; clear vs. audit
-  history.
-- **Proposed:** using approved feedback to improve classification (deliberately not done: the
-  demo shows memory, it does not silently apply it).
+**Is this using real AI?**
+No. The "LLM" is simulated with fixed word rules. A real-LLM adapter exists in the code, but it is
+disabled and refuses every call. No external model is called and no API key is needed.
 
-## 7. How evaluation measures correctness and quality
-*Screen: Evaluation → Run evaluation (twice)*
+**Can it find real leads today?**
+No. It searches 20 fictional records stored on this computer. It does not connect to Reddit, Hacker
+News or any other platform.
 
-Two separate panels:
-1. **Software correctness**: 11 checks that the workflow behaves as designed (all pass).
-2. **Classification quality**: against a **fictional, illustrative benchmark, not approved by
-   Sohail**: 75% accuracy (18 of 24); all 17 clear records right, 1 of 7 hard ones. The mistakes
-   table shows why: negation, "business model", "rag rug", and buying intent in unusual words.
+**How accurate is it?**
+On the fictional benchmark it gets 18 of 24 right, and only 1 of 7 hard cases. That number is not a
+real-world accuracy figure. Real accuracy can only be measured against approved criteria and real,
+properly sourced data.
 
-Running it again gives the identical results fingerprint.
+**Does it touch production data or the `openclaw_signals` table?**
+No. It has its own local SQLite file. Writing to `openclaw_signals` is on the blocked list.
 
-- **Working:** metrics with definitions, confusion matrix, clear/hard split, stored and repeatable.
-- **Proposed:** a real benchmark labelled against Sohail's criteria by several reviewers.
+**Could it post, comment or message anyone by mistake?**
+No. Those actions are blocked in code, there is no tool that could do them, and approving a result
+only records a decision. Scenario 8 demonstrates this.
 
-## 8. How the 13 components work together
-*Screen: Overview → component table; Guardrails*
+**Is the agent loop really live?**
+No, and the screen says so. Each run completes in a fraction of a second, so the center panel
+replays the stored log afterwards, using the durations that were actually recorded.
 
-UI → Context Manager → Planner → Agent Loop, which calls Memory, Tools, Knowledge Base and the
-(simulated) LLM, with Guardrails checking every step, results going to Human-in-the-Loop, Logging
-recording everything, and Evaluation measuring the whole. On **Guardrails**, try "send_message"
-(blocked with its reason) and "Prove outbound network calls are blocked" (four network functions,
-all refused, tested against the computer's own address only).
+**Does it plan its own steps?**
+Not dynamically. Every request becomes the same eleven steps. The steps are visible and tracked, but
+the plan itself is a fixed template.
 
-Statuses are stated plainly: the LLM is **Simulated**; Knowledge Base, Planning and Guardrails are
-**Partly implemented**; the other nine are implemented in the demo.
+**Is the retrieval "RAG" with embeddings?**
+No. It is keyword matching over the fictional records. There are no embeddings and no vector search.
 
-## 9. What would be required before any real-world implementation
+**Are the guardrails production security?**
+No. They are a working demonstration that refuses blocked actions and blocks outbound network calls
+inside the server process. Production would need real network controls and authentication.
 
-None of the following is built or authorized:
-1. Sohail Syed's approved buyer-signal criteria and a properly labelled benchmark.
-2. A decision on a real LLM (an escalation), including its network and cost implications.
-3. Approved, compliant data sources per platform; privacy and legal review.
-4. A governed production data design, including any use of `openclaw_signals`.
-5. Production security (network egress controls, authentication), hosting and monitoring.
-6. Permission and autonomy changes through platform governance. The agent is disabled at the
-   lowest autonomy level today; this demo changes nothing there.
+**Has Sohail approved the buyer-signal criteria?**
+No. They are still pending. The demo's labels and benchmark are illustrative only.
 
----
+**Does this demo complete any of the Social Signal Discovery ladder stories (L1 to L4)?**
+No. It is a separate local demonstration. It does not satisfy, and does not automatically pass, any
+ladder acceptance criterion.
 
-## Short demonstration script
+**What would it take to use this for real?**
+At minimum: Sohail's approved criteria, a properly labeled benchmark, a decision on whether and
+which real LLM to use, approved and compliant data sources with privacy and legal review, a governed
+path for any production data, production security and hosting, and permission and autonomy changes
+through the platform's governance process.
 
-| Time | Screen | Do | Say |
-|---|---|---|---|
-| 0:00 | Overview | Point at the banner and the component table | "Local demo, fictional records, honest statuses." |
-| 1:00 | Research | Run "Which teams want AI training?" (`ai, training`) | "Validated, planned into eleven subtasks, all completed." |
-| 2:30 | Research | Open S-001: highlighted evidence and reasoning | "Every label shows the exact words behind it; preliminary, not a lead." |
-| 3:30 | Research | Approve S-005, reject S-002, correct S-001 | "A person decides; nothing is sent anywhere." |
-| 5:00 | Research | Run the follow-up question | "It recalls the earlier run and shows my correction separately." |
-| 6:00 | Research | Try an out-of-scope platform | "Excluded platforms are refused before any work starts." |
-| 6:30 | Trace | Open the second run's log | "Every step and decision is recorded." |
-| 7:30 | Evaluation | Run it, then run again | "Software correct 11/11; quality 75% on an illustrative benchmark; repeatable." |
-| 9:00 | Memory | Clear memory | "Memory forgets; the audit history does not." |
-| 9:30 | Guardrails | Try send_message; prove the network block | "Outreach and network calls are refused." |
-| 10:30 | Overview | Close on section 9 above | "What it would take, and what is not authorized." |
+## 9. What is simulated and what is not implemented
+
+**Simulated:**
+
+- Of the 13 components, the LLM is **Simulated**: fixed word rules stand in for a language model.
+- The data is fictional: 20 invented records, plus three extra ambiguous ones used only inside
+  Scenario 6.
+- The "live" agent loop is a replay of a stored log.
+
+**Partly implemented:**
+
+- The Knowledge Base / RAG component is **Partly implemented**: keyword matching only, without
+  embeddings or vector search.
+- Planning / Task Decomposition is **Partly implemented**: a fixed eleven-step plan, not generated
+  per request.
+- Guardrails are **Partly implemented**: a demonstration guardrail, not a production security
+  boundary.
+
+The other nine are implemented in the demo: User Interface, System Prompt, Context Manager, Agent
+Loop, Tools, Memory, Human-in-the-Loop, Logging & Observability, and Evaluation. "Implemented" means
+implemented for this local demonstration only; none of it is production software.
+
+**Not implemented at all:** live platform search, real language-model calls, any external action,
+user accounts and sign-in, hosting, and any connection to production systems.
 
 ## Not authorized
 
-This demo does not authorize, and was not built for: **production deployment; live platform
-scanning; real LLM calls; any external action** (publishing, posting, commenting, messaging or
-contacting anyone); **use of production data or `openclaw_signals`**; or **any change to agent
-permissions or autonomy**.
+This demo does not authorize, and was not used for, any of the following: production deployment;
+live platform scanning; real LLM calls; any external action (publishing, posting, commenting,
+messaging or contacting anyone); use of production data or the `openclaw_signals` table; or any
+change to agent permissions or autonomy. The production agent remains disabled at the lowest
+autonomy level.

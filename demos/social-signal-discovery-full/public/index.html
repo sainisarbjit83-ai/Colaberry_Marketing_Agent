@@ -3,20 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>Social Signal Discovery · Local Demo</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/layout.css">
+  <link rel="stylesheet" href="/workspace.css">
+  <link rel="stylesheet" href="/replay.css">
+  <link rel="stylesheet" href="/review.css">
+  <link rel="stylesheet" href="/scenarios.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true">SSD</span>
-      <div>
-        <div class="brand-title">Social Signal Discovery Agent</div>
-        <div class="brand-sub">Hybrid demonstration of the 13-component agent architecture</div>
+  <a class="skip-link" href="#view">Skip to content</a>
+  <header class="console-header">
+    <div class="header-top">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <div class="brand-title">Social Signal Discovery</div>
+          <div class="brand-sub">Agent execution console · local hybrid demo</div>
+        </div>
       </div>
+      <div class="header-status" aria-label="Demo status">
+        <span class="pill pill-provider" id="provider-pill" title="The classifier is deterministic word rules, not a language model">Simulated provider · rules, not an LLM</span>
+        <span class="pill pill-local" id="local-pill" title="Served from 127.0.0.1; outbound network access is blocked in the server process">Local only · fictional records</span>
+        <span class="pill pill-server" id="server-status" role="status">Connecting to the local server…</span>
+      </div>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="topnav">Menu</button>
     </div>
-    <div class="topbar-status" id="server-status" role="status">Connecting to the local server…</div>
+    <nav class="topnav" id="topnav" aria-label="Demo sections">
+      <div class="nav-group" role="group" aria-labelledby="g-research">
+        <div class="nav-group-label" id="g-research">Research</div>
+        <div class="nav-links">
+          <a href="#overview" data-view="overview">Overview &amp; architecture</a>
+          <a href="#research" data-view="research">Research &amp; chat</a>
+          <a href="#live" data-view="live">Live agent loop</a>
+        </div>
+      </div>
+      <div class="nav-group" role="group" aria-labelledby="g-review">
+        <div class="nav-group-label" id="g-review">Review</div>
+        <div class="nav-links">
+          <a href="#results" data-view="results">Results &amp; evidence</a>
+          <a href="#review" data-view="review">Human review</a>
+          <a href="#memory" data-view="memory" title="Memory &amp; review history">Memory &amp; history</a>
+          <a href="#knowledge" data-view="knowledge">Knowledge base</a>
+        </div>
+      </div>
+      <div class="nav-group" role="group" aria-labelledby="g-test">
+        <div class="nav-group-label" id="g-test">Test bench</div>
+        <div class="nav-links">
+          <a href="#scenarios" data-view="scenarios">Scenario testing</a>
+          <a href="#evaluation" data-view="evaluation">Evaluation</a>
+          <a href="#trace" data-view="trace" title="Execution history &amp; logs">History &amp; logs</a>
+        </div>
+      </div>
+      <div class="nav-group" role="group" aria-labelledby="g-system">
+        <div class="nav-group-label" id="g-system">System</div>
+        <div class="nav-links">
+          <a href="#guardrails" data-view="guardrails">Guardrails</a>
+          <a href="#prompt" data-view="prompt" title="System prompt &amp; provider">Prompt &amp; provider</a>
+        </div>
+      </div>
+    </nav>
   </header>
 
   <div class="demo-banner" role="note" id="demo-banner">
@@ -25,23 +73,18 @@
     <span id="provider-banner">The classifier is a simulated provider: deterministic word rules, not a language model. It does not interpret the system prompt like a real LLM.</span>
   </div>
 
-  <div class="layout">
-    <nav class="sidenav" aria-label="Demo sections">
-      <a href="#overview" data-view="overview">Overview &amp; architecture</a>
-      <a href="#research" data-view="research">Research</a>
-      <a href="#trace" data-view="trace">Execution trace &amp; logs</a>
-      <a href="#memory" data-view="memory">Memory &amp; review history</a>
-      <a href="#knowledge" data-view="knowledge">Knowledge base</a>
-      <a href="#evaluation" data-view="evaluation">Evaluation</a>
-      <a href="#guardrails" data-view="guardrails">Guardrails</a>
-      <a href="#prompt" data-view="prompt">System prompt &amp; provider</a>
-      <p class="sidenav-foot">Served from 127.0.0.1 only. Outbound network access is blocked in the server process.</p>
-    </nav>
-    <main id="view" class="view" tabindex="-1" aria-live="polite"></main>
-  </div>
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <footer class="console-foot">Served from 127.0.0.1 only. Outbound network access is blocked in the server process. Times are shown in Central time.</footer>
 
   <script src="/js/core.js"></script>
   <script src="/js/results.js"></script>
+  <script src="/js/timeline.js"></script>
+  <script src="/js/evidence-detail.js"></script>
+  <script src="/js/review-form.js"></script>
+  <script src="/js/workspace/request-panel.js"></script>
+  <script src="/js/workspace/state-panel.js"></script>
+  <script src="/js/workspace/replay-panel.js"></script>
   <script src="/js/views/overview.js"></script>
   <script src="/js/views/research.js"></script>
   <script src="/js/views/trace.js"></script>
@@ -50,6 +93,10 @@
   <script src="/js/views/evaluation.js"></script>
   <script src="/js/views/guardrails.js"></script>
   <script src="/js/views/prompt.js"></script>
+  <script src="/js/views/live.js"></script>
+  <script src="/js/views/results-view.js"></script>
+  <script src="/js/views/review.js"></script>
+  <script src="/js/views/scenarios.js"></script>
   <script src="/js/main.js"></script>
 </body>
 </html>

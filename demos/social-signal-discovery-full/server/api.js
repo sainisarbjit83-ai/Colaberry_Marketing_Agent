@@ -6,18 +6,29 @@
  *   GET  /api/knowledge-base           the fictional sample records
  *   GET  /api/runs | POST /api/runs    list runs | create and execute a run
  *   GET  /api/runs/:id[/logs]          one stored run | its execution log
+ *   GET  /api/runs/:id/state           its task state, rebuilt from the database (read-only)
  *   GET  /api/reviews                  the review audit history
+ *   GET  /api/review-queue             pending and decided results across runs (read-only)
  *   POST /api/reviews/:resultId        approve, reject or correct a result
  *   GET  /api/memory | POST /api/memory/clear
  *   GET  /api/evaluations | POST /api/evaluations | GET /api/evaluations/:id
  *   GET  /api/guardrails | POST /api/guardrails/check | POST /api/guardrails/network-test
+ *   GET  /api/scenarios | POST /api/scenarios/run-all | POST /api/scenarios/:id
+ *                                      scenario catalog | run all | run one; each scenario uses its
+ *                                      own in-memory database, and this server's database is checked
+ *                                      unchanged before the result is returned
  */
 'use strict';
 
 const guardrails = require('./components/guardrails');
 const { COMPONENTS, STATUS } = require('./components-status');
 const { createRunStore } = require('./run-store');
+const { createTaskState } = require('./task-state');
 const { probeNetworkBlock } = require('./components/network-probe');
+const scenarios = require('./scenarios/runner');
+
+// Tables a scenario must never touch in the server's own database.
+const MAIN_TABLES = ['research_runs', 'research_tasks', 'run_results', 'memory_records', 'review_decisions', 'execution_logs', 'evaluation_runs'];
 
 class HttpError extends Error {
   constructor(status, message, extra = {}) { super(message); this.name = 'HttpError'; this.status = status; this.extra = extra; }
@@ -53,6 +64,7 @@ function toResponse(err) {
 
 function createApi({ agent, db }) {
   const runs = createRunStore(db);
+  const taskState = createTaskState(db);
 
   const routes = [
     ['GET', /^\/api\/overview$/, () => ({
@@ -67,8 +79,10 @@ function createApi({ agent, db }) {
       return { status: 201, body: agent.run(input) };
     }],
     ['GET', /^\/api\/runs\/(RUN-\d{4})$/, ([, id]) => runs.get(id) || notFound(`Run ${id}`)],
+    ['GET', /^\/api\/runs\/(RUN-\d{4})\/state$/, ([, id]) => taskState.get(id) || notFound(`Run ${id}`)],
     ['GET', /^\/api\/runs\/(RUN-\d{4})\/logs$/, ([, id]) => (runs.get(id) ? { logs: agent.logs(id) } : notFound(`Run ${id}`))],
     ['GET', /^\/api\/reviews$/, () => ({ reviews: runs.reviews() })],
+    ['GET', /^\/api\/review-queue$/, () => runs.queue()],
     ['POST', /^\/api\/reviews\/(RUN-\d{4}:S-\d{3})$/, ([, resultId], body) => {
       const b = onlyKeys(body, REVIEW_KEYS);
       if (typeof b.decision !== 'string') throw new HttpError(400, 'decision is required: approve, reject or correct.');
@@ -102,6 +116,9 @@ function createApi({ agent, db }) {
         return { action, allowed: false, rule: err.rule, message: err.message };
       }
     }],
+    ['GET', /^\/api\/scenarios$/, () => ({ scenarios: scenarios.catalog(), note: scenarios.NOTE })],
+    ['POST', /^\/api\/scenarios\/run-all$/, () => isolated(() => scenarios.runAll())],
+    ['POST', /^\/api\/scenarios\/([a-z_]+)$/, ([, id]) => isolated(() => scenarios.runOne(id) || notFound(`Scenario ${id}`))],
     ['POST', /^\/api\/guardrails\/network-test$/, () => {
       // Controlled probe: loopback target only, and only while the block is active.
       if (!guardrails.isNetworkBlocked()) throw new HttpError(503, 'The network block is not active, so the probe was not run.');
@@ -111,6 +128,17 @@ function createApi({ agent, db }) {
       return result;
     }],
   ];
+
+  /** Row counts of the server's own tables, to prove a scenario run changed nothing there. */
+  const mainCounts = () => Object.fromEntries(MAIN_TABLES.map((t) => [t, Number(db.prepare(`SELECT COUNT(*) n FROM ${t}`).get().n)]));
+  function isolated(fn) {
+    const before = mainCounts();
+    const out = fn();
+    const after = mainCounts();
+    const unchanged = JSON.stringify(before) === JSON.stringify(after);
+    if (!unchanged) throw new HttpError(500, 'A scenario changed the main database. This must never happen; stop and investigate.', { before, after });
+    return { ...out, mainDatabase: { before, after, unchanged } };
+  }
 
   function notFound(what) { throw new HttpError(404, `${what} was not found.`); }
 

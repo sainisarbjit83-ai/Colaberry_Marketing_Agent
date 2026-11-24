@@ -24,7 +24,7 @@
       ui.card(`${run.runId}: ${run.question || '(no question)'}`, ui.central(run.createdAt),
         h('p', {}, ui.runStatus(run.status), ' ', h('span', { class: 'small' }, (ui.RUN_STATUS[run.status] || [])[2] || '')),
         run.systemPrompt ? h('p', { class: 'small' }, `System prompt v${run.systemPrompt.version} (#${run.systemPrompt.hash}); interpreted by provider: ${run.systemPrompt.interpretedByProvider ? 'yes' : 'no'}. Provider: ${run.provider}.`) : null,
-        run.decisions.length ? [h('h4', {}, 'Orchestrator decisions'), h('ol', { class: 'steps' }, run.decisions.map((d) => h('li', {}, d)))] : null),
+        run.decisions.length ? [h('h3', {}, 'Orchestrator decisions'), h('ol', { class: 'steps' }, run.decisions.map((d) => h('li', {}, d)))] : null),
       ui.card('Subtasks', null, run.tasks.length
         ? ui.table(['#', 'Subtask', 'Status', 'Outcome'], run.tasks.map((t) => h('tr', { 'data-task': t.name }, h('td', {}, t.seq), h('td', {}, t.name), h('td', {}, ui.badge(t.status, ui.TASK_STATUS[t.status])), h('td', { class: 'small' }, t.error || t.detail || ''))))
         : ui.empty('No subtasks: the run stopped before planning (see the decisions above).')),
@@ -37,7 +37,7 @@
 
   async function build() {
     const { runs } = await api('GET', '/api/runs');
-    const head = ui.pageHead('Execution trace & logs', 'Every run is stored with its subtasks and a structured log of each task, tool call, orchestrator decision and guardrail event.');
+    const head = ui.pageHead('Execution history & logs', 'Every run is stored with its subtasks and a structured log of each task, tool call, orchestrator decision and guardrail event.');
     if (!runs.length) return [head, ui.empty('No runs yet. Start one from the Research page.')];
     const wanted = new URLSearchParams(location.hash.split('?')[1] || '').get('run');
     const selected = runs.some((r) => r.runId === wanted) ? wanted : runs[0].runId;
@@ -49,5 +49,5 @@
     return [head, h('div', { class: 'split' }, ui.card('Runs', `${runs.length}`, h('div', { class: 'list-select' }, links)), pane)];
   }
 
-  window.SSD.views.trace = { title: 'Execution trace', render: (el) => ui.mount(el, 'Loading runs…', build) };
+  window.SSD.views.trace = { title: 'Execution history & logs', render: (el) => ui.mount(el, 'Loading runs…', build) };
 })();

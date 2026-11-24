@@ -1,0 +1,59 @@
+/*
+ * Research workspace: three panels (request | agent workspace | task state) and their contents.
+ * Wide screens: three columns. Medium: request and workspace side by side, task state below.
+ * Phones: one column. Tokens come from styles.css.
+ */
+.workspace { display: grid; grid-template-columns: minmax(300px, 340px) minmax(0, 1fr) minmax(300px, 360px); gap: 16px; align-items: start; margin-bottom: 8px; }
+.panel { margin-bottom: 0; }
+.panel .card-head { border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 12px; }
+
+/* Left: request */
+.panel-request form .row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.panel-request .chips { margin-top: 0; }
+.panel-request .chip { text-align: left; }
+.platforms { border: none; padding: 0; margin: 0 0 12px; min-width: 0; }
+.platforms legend { display: flex; justify-content: space-between; width: 100%; padding: 0; margin-bottom: 4px; font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+.platforms legend .link { font-size: 12px; }
+.platforms .checks { gap: 4px 12px; }
+#request-msg { margin-top: 12px; }
+#request-msg .notice { margin-bottom: 0; }
+.msg-list { margin: 4px 0 0; padding-left: 18px; }
+
+/* Center: agent workspace */
+.center-empty { padding: 28px 18px; text-align: center; color: var(--ink-soft); border: 1px dashed var(--line-strong); border-radius: var(--radius); background: var(--surface-alt); }
+.center-empty p { max-width: 520px; margin: 8px auto; }
+.phase-tag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-line); }
+.request-line { margin: -4px 0 10px; }
+.plan-table td:first-child { color: var(--ink-faint); width: 28px; }
+
+/* Right: task state */
+.state-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.state-head strong { font-family: var(--mono); font-size: 14px; color: var(--heading); }
+.state-goal p { color: var(--ink); }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.facts-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fact { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 10px; background: var(--surface-alt); min-width: 0; }
+.fact-value { font-size: 20px; font-weight: 650; color: var(--heading); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.fact-label { font-size: 11.5px; color: var(--ink-soft); }
+.fact-sub { font-size: 11px; color: var(--ink-faint); margin-top: 2px; }
+.tick-list { list-style: none; margin: 0 0 10px; padding: 0; font-size: 12.5px; color: var(--ink-soft); }
+.tick-list li { padding: 2px 0; font-family: var(--mono); font-size: 12px; }
+.tick-list.completed span { color: var(--ok); }
+.tick-list.failed span { color: var(--bad); }
+.tick-list.pending span, .tick-list.skipped span { color: var(--ink-faint); }
+.json-view { margin: 12px 0 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-sunk); }
+.json-view summary { cursor: pointer; padding: 8px 10px; font-weight: 600; font-size: 12.5px; color: var(--ink-soft); }
+.json-view pre { margin: 0; padding: 10px; max-height: 420px; overflow: auto; font-family: var(--mono); font-size: 11.5px; line-height: 1.45; color: var(--ink); border-top: 1px solid var(--line); white-space: pre; }
+
+.results-head { margin-top: 20px; }
+
+@media (max-width: 1280px) {
+  .workspace { grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); }
+  .panel-state { grid-column: 1 / -1; }
+  .panel-state .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .panel-state .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

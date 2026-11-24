@@ -42,3 +42,10 @@ test('docs: fictional, not-approved and not-authorized statements are present', 
   assert.match(readme, /node demos\/social-signal-discovery-full\/server\/server\.js/);
   assert.match(readme, /http:\/\/127\.0\.0\.1:4310/);
 });
+
+test('docs: the README states the same nine capability statements as the Overview screen', () => {
+  const overview = fs.readFileSync(path.join(DEMO, 'public', 'js', 'views', 'overview.js'), 'utf8');
+  const titles = [...overview.matchAll(/^ {4}\['\w+', '([^']+)', /gm)].map((m) => m[1]);
+  assert.equal(titles.length, 9);
+  for (const t of titles) assert.ok(readme.includes(`**${t}.**`), `README states "${t}"`);
+});

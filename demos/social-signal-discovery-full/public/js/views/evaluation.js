@@ -34,12 +34,12 @@
       h('div', { class: 'tiles' }, tile(q.accuracy, 'Accuracy', ui.frac(q.accuracy)), tile(q.macro.precision, 'Macro precision', `over ${q.macro.precision.labelsIncluded}/${q.macro.precision.labelsTotal} labels`),
         tile(q.macro.recall, 'Macro recall', `over ${q.macro.recall.labelsIncluded}/${q.macro.recall.labelsTotal} labels`), tile(q.macro.f1, 'Macro F1', `over ${q.macro.f1.labelsIncluded}/${q.macro.f1.labelsTotal} labels`)),
       h('div', { class: 'grid-2' },
-        h('div', {}, h('h4', {}, 'Per label'), ui.table(['Label', { text: 'Support', num: true }, 'TP / FP / FN', { text: 'Precision', num: true }, { text: 'Recall', num: true }, { text: 'F1', num: true }],
+        h('div', {}, h('h3', {}, 'Per label'), ui.table(['Label', { text: 'Support', num: true }, 'TP / FP / FN', { text: 'Precision', num: true }, { text: 'Recall', num: true }, { text: 'F1', num: true }],
           Object.entries(q.perLabel).map(([l, r]) => h('tr', { 'data-label': l }, h('td', {}, l), h('td', { class: 'num' }, r.support), h('td', {}, `${r.tp} / ${r.fp} / ${r.fn}`), cell(r.precision), cell(r.recall), cell(r.f1))))),
-        h('div', {}, h('h4', {}, 'Confusion matrix'), matrix(q.confusion),
-          h('h4', {}, 'Clear vs hard records'),
+        h('div', {}, h('h3', {}, 'Confusion matrix'), matrix(q.confusion),
+          h('h3', {}, 'Clear vs hard records'),
           ui.table(['Difficulty', { text: 'Correct', num: true }], ['clear', 'hard'].map((d) => h('tr', { 'data-difficulty': d }, h('td', {}, d), h('td', { class: 'num' }, `${q.byDifficulty[d].correct} / ${q.byDifficulty[d].total}`)))))),
-      h('h4', {}, `Mistakes (${q.mistakes.length})`),
+      h('h3', {}, `Mistakes (${q.mistakes.length})`),
       q.mistakes.length ? ui.table(['Record', 'Expected', 'Predicted', 'Difficulty', 'Why the expected label'], q.mistakes.map((m) => h('tr', { 'data-mistake': m.id }, h('td', {}, m.id), h('td', {}, m.expected), h('td', {}, m.predicted || 'error'), h('td', {}, m.difficulty), h('td', { class: 'small' }, m.rationale)))) : ui.empty('No mistakes on this benchmark.'),
       h('p', { class: 'small' }, 'Undefined means the denominator was zero (for example, a label that was never predicted has no precision). It is not the same as 0%.'));
   }

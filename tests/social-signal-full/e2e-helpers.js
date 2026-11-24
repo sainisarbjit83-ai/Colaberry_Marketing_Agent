@@ -60,7 +60,12 @@ async function launchBrowser() {
     '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--window-size=1440,1000', 'about:blank'], { stdio: 'ignore' });
   const portFile = path.join(profile, 'DevToolsActivePort');
   let port = null;
-  for (let i = 0; i < 100 && !port; i++) { await sleep(150); if (fs.existsSync(portFile)) port = Number(fs.readFileSync(portFile, 'utf8').split('\n')[0]) || null; }
+  for (let i = 0; i < 100 && !port; i++) {
+    await sleep(150);
+    if (!fs.existsSync(portFile)) continue;
+    // Edge may still be writing the file (Windows reports EBUSY/EPERM): not ready yet, poll again.
+    try { port = Number(fs.readFileSync(portFile, 'utf8').split('\n')[0]) || null; } catch (err) { if (err.code !== 'EBUSY' && err.code !== 'EPERM') throw err; }
+  }
   if (!port) throw new Error('Edge did not open a DevTools port.');
   let target = null;
   for (let i = 0; i < 50 && !target; i++) {
@@ -97,9 +102,19 @@ async function launchBrowser() {
   async function navigate(url) { await send('Page.navigate', { url }); }
   async function close() {
     try { ws.close(); } catch (e) { /* socket already closed */ }
+    const exited = proc.exitCode !== null ? Promise.resolve() : new Promise((r) => proc.once('exit', r));
     spawnSync('taskkill', ['/PID', String(proc.pid), '/T', '/F'], { stdio: 'ignore' });
-    await sleep(300);
-    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+    // Wait for Edge to really exit (capped), then remove its throwaway profile. Edge's child
+    // processes can hold files briefly after the parent exits, so removal is retried. A profile
+    // folder still locked after that is only temp-dir litter: it is reported, not treated as a
+    // test failure (this was the intermittent EPERM failure seen when two browser tests overlap).
+    await Promise.race([exited, sleep(5000)]);
+    try {
+      fs.rmSync(profile, { recursive: true, force: true, maxRetries: 20, retryDelay: 250 });
+    } catch (err) {
+      if (err.code !== 'EPERM' && err.code !== 'EBUSY') throw err;
+      console.warn(`[e2e cleanup] could not remove temporary Edge profile ${profile} (${err.code}); it is safe to delete later.`);
+    }
   }
   return { send, evaluate, waitFor, navigate, close, events };
 }

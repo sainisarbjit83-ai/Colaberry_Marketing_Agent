@@ -15,7 +15,7 @@ const STATUS = Object.freeze({
 });
 
 const COMPONENTS = Object.freeze([
-  ['User Interface (UI)', STATUS.done, 'Local browser interface served on 127.0.0.1 only.', 'Not hosted anywhere; one user, no sign-in.'],
+  ['User Interface (UI)', STATUS.done, 'Local browser console served on 127.0.0.1 only, with twelve screens (research workspace, replay, results, review, scenarios, evaluation and more).', 'Not hosted anywhere; one user, no sign-in.'],
   ['System Prompt', STATUS.done, 'Versioned instructions in config/system-prompt.json, validated at start-up and shown in every trace.', 'The simulated provider does not interpret it like a real LLM.'],
   ['Context Manager', STATUS.done, 'Validates the question, keywords, platforms, dates and limits, and carries step outputs through the run.', 'Excluded platforms are refused.'],
   ['LLM (Brain)', STATUS.simulated, 'Deterministic word rules behind a provider interface. A real-LLM adapter exists but is disabled and refuses every call.', 'Demo-only rules; the real buyer criteria are pending Sohail Syed.'],

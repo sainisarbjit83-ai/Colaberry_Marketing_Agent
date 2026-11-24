@@ -71,7 +71,9 @@ function createOrchestrator({ db, logger, registry, kb, memory, review, systemPr
     logger.log({ runId, component: 'planner', event: 'plan_created', outcome: 'success', detail: { tasks: planned.map((t) => t.name) } });
     decide(`Plan accepted: ${planned.length} subtasks.`);
 
-    const handlers = createHandlers({ runId, context, registry, kb, memory, review, provider, validateOutput, checkEvidence: guardrails.checkEvidence, db, decide });
+    // Structured facts per step, for the task-state view (additive log rows; they change no behavior).
+    const note = (task, facts) => logger.log({ runId, component: 'orchestrator', event: 'state_updated', detail: { task, facts } });
+    const handlers = createHandlers({ runId, context, registry, kb, memory, review, provider, validateOutput, checkEvidence: guardrails.checkEvidence, db, decide, note });
     let stop = null, warnings = 0, error = null;
     for (const task of planned) {
       if (stop) { transition(task, 'skipped', { detail: `Skipped: run stopped (${stop}).` }); tasks.update(runId, task); continue; }

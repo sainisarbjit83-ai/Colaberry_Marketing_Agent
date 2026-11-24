@@ -27,12 +27,12 @@
     } }, 'Clear');
     return ui.card('Memory', `${records.length} record(s) that later runs can recall`,
       h('p', { class: 'small' }, 'Stored locally in memory_records. A new run recalls earlier runs that share a keyword, the record ids processed before, and the latest review decision for any record it sees again.'),
-      h('h4', {}, `Run summaries (${summaries.length})`),
-      summaries.length ? ui.table(['Run', 'Question', 'Keywords', 'Counts (buying / general / none)'], summaries.map((m) => h('tr', { 'data-memory-run': m.runId }, h('td', {}, m.runId), h('td', {}, m.content.question), h('td', {}, m.content.keywords.join(', ')), h('td', {}, `${m.content.counts.buying} / ${m.content.counts.general} / ${m.content.counts.none}`)))) : ui.empty('No run summaries remembered.'),
-      h('h4', {}, `Processed record ids (${processed.length} run(s))`),
+      h('h3', {}, `Run summaries (${summaries.length})`),
+      summaries.length ? ui.table(['Run', 'Question', 'Keywords', 'Counts (buying / general / none)'], summaries.map((m) => h('tr', { 'data-memory-run': m.runId }, h('td', { class: 'id-cell' }, m.runId), h('td', {}, m.content.question), h('td', {}, m.content.keywords.join(', ')), h('td', {}, `${m.content.counts.buying} / ${m.content.counts.general} / ${m.content.counts.none}`)))) : ui.empty('No run summaries remembered.'),
+      h('h3', {}, `Processed record ids (${processed.length} run(s))`),
       processed.length ? h('p', { class: 'small' }, processed.map((m) => `${m.runId}: ${m.content.ids.join(', ') || 'none'}`).join(' · ')) : ui.empty('No processed ids remembered.'),
-      h('h4', {}, `Review feedback in memory (${feedback.length})`),
-      feedback.length ? ui.table(['Record', 'Decision', 'Corrected label', 'Note', 'From run'], feedback.map((m) => h('tr', { 'data-memory-feedback': m.signalId }, h('td', {}, m.signalId), h('td', {}, m.content.decision), h('td', {}, m.content.correctedLabel || ''), h('td', {}, m.content.note), h('td', {}, m.content.runId)))) : ui.empty('No review feedback remembered.'),
+      h('h3', {}, `Review feedback in memory (${feedback.length})`),
+      feedback.length ? ui.table(['Record', 'Decision', 'Corrected label', 'Note', 'From run'], feedback.map((m) => h('tr', { 'data-memory-feedback': m.signalId }, h('td', {}, m.signalId), h('td', {}, m.content.decision), h('td', {}, m.content.correctedLabel || ''), h('td', {}, m.content.note), h('td', { class: 'id-cell' }, m.content.runId)))) : ui.empty('No review feedback remembered.'),
       h('div', { class: 'sep' }),
       h('div', { class: 'actions' }, kind, clear, h('span', { class: 'small' }, 'Clearing deletes memory only. It does not delete review decisions.')), msg);
   }
@@ -41,7 +41,7 @@
     return ui.card('Review audit history', `${reviews.length} decision(s) · kept when memory is cleared`,
       h('p', { class: 'small' }, 'Every human decision ever recorded, from the review_decisions table. This is the permanent record; memory only holds a copy that runs can recall.'),
       reviews.length ? h('table', { id: 'audit-table' }, h('thead', {}, h('tr', {}, ['Time (Central)', 'Run', 'Record', 'Decision', 'Original → corrected', 'Reviewer', 'Note'].map((x) => h('th', {}, x)))),
-        h('tbody', {}, reviews.map((r) => h('tr', { 'data-audit': r.resultId }, h('td', { class: 'small' }, ui.central(r.decidedAt)), h('td', {}, r.runId), h('td', {}, r.signalId), h('td', {}, ui.reviewStatus(({ approve: 'approved', reject: 'rejected', correct: 'corrected' })[r.decision])),
+        h('tbody', {}, reviews.map((r) => h('tr', { 'data-audit': r.resultId }, h('td', { class: 'small' }, ui.central(r.decidedAt)), h('td', { class: 'id-cell' }, r.runId), h('td', { class: 'id-cell' }, r.signalId), h('td', {}, ui.reviewStatus(({ approve: 'approved', reject: 'rejected', correct: 'corrected' })[r.decision])),
           h('td', {}, r.correctedLabel ? `${r.originalLabel} → ${r.correctedLabel}` : r.originalLabel), h('td', {}, r.reviewer), h('td', {}, r.note))))) : ui.empty('No review decisions yet. Review a result on the Research page.'));
   }
 

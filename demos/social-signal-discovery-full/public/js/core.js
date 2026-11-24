@@ -115,7 +115,8 @@
     container.replaceChildren(loading(loadingText));
     try {
       const node = await build();
-      container.replaceChildren(...[].concat(node));
+      // Views may return null for optional sections; replaceChildren would print them as "null".
+      container.replaceChildren(...[].concat(node).filter((x) => x !== null && x !== undefined && x !== false));
     } catch (err) {
       container.replaceChildren(errorBox(err, () => mount(container, loadingText, build)));
     }

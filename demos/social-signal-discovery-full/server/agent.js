@@ -19,7 +19,9 @@ const { createOrchestrator } = require('./components/orchestrator');
 const { createEvaluator } = require('./evaluation/evaluator');
 const { runSoftwareChecks } = require('./evaluation/software-checks');
 
-function createAgent({ db, clock = () => new Date(), providerConfig = DEFAULT_CONFIG, systemPromptFile, tools = TOOLS, benchmarkFile } = {}) {
+// providerInstance: an already-built provider. Used only by isolated scenarios and tests (never by
+// the server, the API or configuration), e.g. to wrap the simulated provider in scenario 10.
+function createAgent({ db, clock = () => new Date(), providerConfig = DEFAULT_CONFIG, providerInstance = null, systemPromptFile, tools = TOOLS, benchmarkFile } = {}) {
   if (!db) throw new TypeError('createAgent needs a database from db.open().');
   const logger = createLogger(db, clock);
   const kb = createKnowledgeBase(db);
@@ -27,7 +29,7 @@ function createAgent({ db, clock = () => new Date(), providerConfig = DEFAULT_CO
   const memory = createMemory(db, clock);
   const review = createReview(db, { memory, logger, clock });
   const systemPrompt = loadSystemPrompt(systemPromptFile);
-  const provider = createProvider(providerConfig);
+  const provider = providerInstance || createProvider(providerConfig);
   const orchestrator = createOrchestrator({ db, logger, registry, kb, memory, review, systemPrompt, provider, clock });
   // Software checks build their own throwaway agents on in-memory databases (default provider).
   const evaluator = createEvaluator({ db, provider, systemPrompt, logger, clock, benchmarkFile, runChecks: () => runSoftwareChecks(createAgent) });
