@@ -11,13 +11,20 @@ before its predecessor is complete is "the thing this ladder exists to prevent."
 
 | Step | Story | What it is | Platform state |
 |---|---|---|---|
-| L1 | `marketing.CAP.social_signal_discovery.L1-BY-HAND` | Do the work by hand, once, end to end, and write a run log | not_started |
-| L2 | `marketing.CAP.social_signal_discovery.L2-IN-THE-APP` | Produce the same outcome using only the product, no agent | not_started |
-| L3 | `marketing.CAP.social_signal_discovery.L3-TOOL-REQUEST` | File a tool request; a named human decides | not_started |
-| L4 | `marketing.CAP.social_signal_discovery.L4-AGENT-WATCHED` | The agent does it at R0, a named human approving every run | not_started |
+| L1 | `marketing.CAP.social_signal_discovery.L1-BY-HAND` | Do the work by hand, once, end to end, and write a run log | in_progress (0 of 2 criteria passed) |
+| L2 | `marketing.CAP.social_signal_discovery.L2-IN-THE-APP` | Produce the same outcome using only the product, no agent | in_progress (0 of 2 criteria passed) |
+| L3 | `marketing.CAP.social_signal_discovery.L3-TOOL-REQUEST` | File a tool request; a named human decides | in_progress (0 of 3 criteria passed) |
+| L4 | `marketing.CAP.social_signal_discovery.L4-AGENT-WATCHED` | The agent does it at R0, a named human approving every run | in_progress (0 of 3 criteria passed) |
 
-Platform states read from `.colaberry/progress.json` on November 20, 2026. Each story file says
-"Blocked by: nothing", but each step depends on the one before; see
+Platform states read from `.colaberry/progress.json` on November 23, 2026 (platform sync
+`7f66363`, dated November 15; this folder's November 20 reading came from a local copy that did not
+yet include it). The platform moved the four stories to
+`in_progress` when it added their acceptance criteria, and every criterion is still
+`passed: false`. Here `in_progress` means the criteria are defined, not that any implementation has
+been accepted. The separate local hybrid demo (`demos/social-signal-discovery-full/`) does not
+satisfy, and does not automatically pass, any ladder criterion. The "Status" column in section 3
+describes whether the work itself has started, which is a different thing from this platform
+state. Each story file says "Blocked by: nothing", but each step depends on the one before; see
 [04-l1-l2-validation-plan.md](04-l1-l2-validation-plan.md).
 
 ## 2. Component dependencies

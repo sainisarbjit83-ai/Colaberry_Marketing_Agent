@@ -4,9 +4,16 @@ What the first two ladder steps must prove before anything is requested (L3) or 
 and how each finding feeds the 13 components. **The acceptance criteria below are quoted exactly
 from `.colaberry/progress.json` and are not changed here.** Sohail Syed evaluates the evidence.
 
+**Platform state (read November 23, 2026):** both stories are marked `in_progress`, and every one of
+their acceptance criteria is still `passed: false`. The platform moved them from `not_started` when
+it added the criteria (sync `7f66363`); `in_progress` reflects defined criteria, not accepted
+implementation. The separate local hybrid demo (`demos/social-signal-discovery-full/`) does not
+satisfy, and does not automatically pass, any of these criteria.
+
 ## 1. L1: do it by hand
 
-Story: `marketing.CAP.social_signal_discovery.L1-BY-HAND` (state: not_started).
+Story: `marketing.CAP.social_signal_discovery.L1-BY-HAND` (platform state: `in_progress`, 0 of 2
+criteria passed).
 
 **Acceptance criteria (verbatim):**
 
@@ -33,7 +40,8 @@ local folder outside this public repository because they hold public usernames a
 
 ## 2. L2: do it in the app
 
-Story: `marketing.CAP.social_signal_discovery.L2-IN-THE-APP` (state: not_started). Starts only after
+Story: `marketing.CAP.social_signal_discovery.L2-IN-THE-APP` (platform state: `in_progress`, 0 of 2
+criteria passed). Starts only after
 L1 is complete.
 
 **Acceptance criteria (verbatim):**
