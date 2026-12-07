@@ -2396,10 +2396,10 @@
     "disclosure": "A criterion counts as passing when it is marked in `.colaberry/progress.json` in this repository. The verifier reads that file on every sync and records what it found. A story showing 0 of N is not a rejection: nothing has been claimed yet.",
     "summary": {
       "stories": 79,
-      "checked": 75,
+      "checked": 79,
       "verified": 7,
-      "awaiting_criteria": 68,
-      "outstanding_criteria": 74
+      "awaiting_criteria": 71,
+      "outstanding_criteria": 84
     },
     "stories": [
       {
@@ -3475,43 +3475,61 @@
       {
         "story_id": "marketing.CAP.social_signal_discovery.L0-ASK-FOR-A-SCREEN",
         "title": "Public-platform buying-signal discovery · 0.3 · waiting on the platform",
-        "status": "not_started",
-        "verification_state": null,
+        "status": "in_progress",
+        "verification_state": "in_progress",
         "verified": false,
-        "criteria_passed": null,
-        "criteria_total": null,
-        "reasons": [],
-        "outstanding": [],
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "reasons": [
+          "None of the 3 acceptance criteria are marked as passing yet.",
+          "No commit in the repo names marketing.CAP.social_signal_discovery.L0-ASK-FOR-A-SCREEN and changes a file. Commit your work with a `Story: marketing.CAP.social_signal_discovery.L0-ASK-FOR-A-SCREEN` trailer (or marketing.CAP.social_signal_discovery.L0-ASK-FOR-A-SCREEN in the subject line) and push."
+        ],
+        "outstanding": [
+          "A change request exists against this domain naming the screen or the ruling needed, and the route it would live at.",
+          "The request does NOT argue that the capability should exist, because the product already does most of it.",
+          "A second candidate was started while this one waits, so the builder is not idle on a decision that is not theirs."
+        ],
         "commit_sha": null
       },
       {
         "story_id": "marketing.CAP.social_signal_discovery.L0-CHOOSE",
         "title": "Public-platform buying-signal discovery · 0.1 · pick one from the list",
         "status": "in_progress",
-        "verification_state": null,
+        "verification_state": "submitted",
         "verified": false,
-        "criteria_passed": null,
-        "criteria_total": null,
-        "reasons": [],
-        "outstanding": [],
-        "commit_sha": null
+        "criteria_passed": 2,
+        "criteria_total": 3,
+        "reasons": [
+          "2 of 3 acceptance criteria are marked as passing. Outstanding: One candidate was chosen from a list of four, and the record names which of the four sources it came from."
+        ],
+        "outstanding": [
+          "One candidate was chosen from a list of four, and the record names which of the four sources it came from."
+        ],
+        "commit_sha": "b976dfbf645eeae4e4c107fdac110f1906966f87"
       },
       {
         "story_id": "marketing.CAP.social_signal_discovery.L0-SCOPE-SHEET",
         "title": "Public-platform buying-signal discovery · 0.2 · write the scope sheet",
-        "status": "not_started",
-        "verification_state": null,
+        "status": "in_progress",
+        "verification_state": "in_progress",
         "verified": false,
-        "criteria_passed": null,
-        "criteria_total": null,
-        "reasons": [],
-        "outstanding": [],
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "reasons": [
+          "None of the 3 acceptance criteria are marked as passing yet.",
+          "No commit in the repo names marketing.CAP.social_signal_discovery.L0-SCOPE-SHEET and changes a file. Commit your work with a `Story: marketing.CAP.social_signal_discovery.L0-SCOPE-SHEET` trailer (or marketing.CAP.social_signal_discovery.L0-SCOPE-SHEET in the subject line) and push."
+        ],
+        "outstanding": [
+          "The scope sheet names the person who will act on the output, by name rather than by role.",
+          "It states one threshold that decides whether the capability worked.",
+          "It names what the system already records that would produce that number, or says plainly that nothing does and that the measurement is part of the build."
+        ],
         "commit_sha": null
       },
       {
         "story_id": "marketing.CAP.social_signal_discovery.L1-BY-HAND",
         "title": "Public-platform buying-signal discovery · 1 · do it by hand",
-        "status": "not_started",
+        "status": "in_progress",
         "verification_state": "in_progress",
         "verified": false,
         "criteria_passed": 0,
@@ -3529,7 +3547,7 @@
       {
         "story_id": "marketing.CAP.social_signal_discovery.L2-IN-THE-APP",
         "title": "Public-platform buying-signal discovery · 2 · do it in the app",
-        "status": "not_started",
+        "status": "in_progress",
         "verification_state": "in_progress",
         "verified": false,
         "criteria_passed": 0,
@@ -3547,7 +3565,7 @@
       {
         "story_id": "marketing.CAP.social_signal_discovery.L3-TOOL-REQUEST",
         "title": "Public-platform buying-signal discovery · 3 · request the tool",
-        "status": "not_started",
+        "status": "in_progress",
         "verification_state": "in_progress",
         "verified": false,
         "criteria_passed": 0,
@@ -3566,7 +3584,7 @@
       {
         "story_id": "marketing.CAP.social_signal_discovery.L4-AGENT-WATCHED",
         "title": "Public-platform buying-signal discovery · 4 · agent does it, watched",
-        "status": "not_started",
+        "status": "in_progress",
         "verification_state": "in_progress",
         "verified": false,
         "criteria_passed": 0,
@@ -3602,13 +3620,20 @@
       {
         "story_id": "marketing.GATE.R0.1",
         "title": "R0 gate · 1 of 1 · a capability the agent does, watched",
-        "status": "not_started",
-        "verification_state": null,
+        "status": "in_progress",
+        "verification_state": "in_progress",
         "verified": false,
-        "criteria_passed": null,
-        "criteria_total": null,
-        "reasons": [],
-        "outstanding": [],
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "reasons": [
+          "None of the 3 acceptance criteria are marked as passing yet.",
+          "No commit in the repo names marketing.GATE.R0.1 and changes a file. Commit your work with a `Story: marketing.GATE.R0.1` trailer (or marketing.GATE.R0.1 in the subject line) and push."
+        ],
+        "outstanding": [
+          "A capability in this domain has reached the watched stage: the agent produced the outcome and a named human approved the run before it took effect.",
+          "Its output was compared against the by-hand run recorded earlier in the same path, and the differences are written down.",
+          "It is not a capability already counted toward another R0 gate story."
+        ],
         "commit_sha": null
       },
       {
