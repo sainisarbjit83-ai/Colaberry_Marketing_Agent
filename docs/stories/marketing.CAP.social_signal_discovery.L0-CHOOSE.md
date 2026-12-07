@@ -37,7 +37,15 @@ step (see the managed block in CLAUDE.md). Ticking something you have not
 actually met only misleads you.
 
 - [ ] One candidate was chosen from a list of four, and the record names which of the four sources it came from.
-- [ ] The choice is written down with one paragraph saying why this one before the other three.
-- [ ] The candidate was run past the product front door and the answer is recorded as one of in_app, partly, api_only or not_built, with the feature it matched when it matched one.
+- [x] The choice is written down with one paragraph saying why this one before the other three.
+- [x] The candidate was run past the product front door and the answer is recorded as one of in_app, partly, api_only or not_built, with the feature it matched when it matched one.
 
 When every box above is ticked, stop and show the demo.
+
+## What was found (2026-12-07)
+
+Full record: [`artifacts/capability/stored-signal-answers/00-chosen.md`](../../artifacts/capability/stored-signal-answers/00-chosen.md).
+
+- **Chosen:** answer "where are buyers talking about *X*?" from stored `openclaw_signals` rows, citing row ids, with no scan. **Source:** `research` (the evidence audit's proposed R2 path).
+- **Front door:** `api_only`. **Matched feature:** `GET /api/admin/openclaw/signals` (and `/:id`). No screen calls it, and it has no topic matching. Next stage: `L0-ASK-FOR-A-SCREEN`, not the scope sheet.
+- **Box 1 stays unticked:** the platform's `marketing` candidate list is empty. Only two of the four sources have a candidate: `research`, and Ali (`owner`). Sohail (`manager`) and `suggested` have none. The choice wasn't made from a list of four, so it isn't claimed.

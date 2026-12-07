@@ -1821,17 +1821,20 @@
         },
         {
           "text": "The choice is written down with one paragraph saying why this one before the other three.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "The candidate was run past the product front door and the answer is recorded as one of in_app, partly, api_only or not_built, with the feature it matched when it matched one.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
+      "files_touched": [
+        "artifacts/capability/stored-signal-answers/00-chosen.md",
+        "docs/stories/marketing.CAP.social_signal_discovery.L0-CHOOSE.md"
+      ],
       "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "notes": "Chosen: stored-signal-answers (source: research). Front door: api_only, matched GET /api/admin/openclaw/signals (no screen calls it, no topic matching); next stage L0-ASK-FOR-A-SCREEN. Criterion 1 left false: the marketing candidate list is empty, and only research and owner (Ali) have candidates; manager (Sohail) and suggested have none.",
+      "updated_at": "2026-12-07T11:55:54.807Z",
       "verification": {
         "state": "not_started",
         "criteria_passed": 0,
