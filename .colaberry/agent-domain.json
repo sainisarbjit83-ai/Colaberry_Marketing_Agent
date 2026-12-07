@@ -3699,18 +3699,71 @@
   },
   "candidates": {
     "known": true,
-    "reason": "No candidates have been put on the list yet for marketing. An empty list means nobody has proposed anything, not that nothing qualifies.",
+    "reason": "4 candidates across 1 domain you own.",
     "scoped_to_domains": [
       "marketing"
     ],
     "summary": {
-      "candidates": 0,
-      "yours_to_move": 0,
+      "candidates": 4,
+      "yours_to_move": 4,
       "waiting_on_the_owner": 0,
       "finished": 0,
       "cleared_the_gate": 0
     },
-    "candidates": []
+    "candidates": [
+      {
+        "id": "b7cac1b6-0e58-4b8e-9a98-37d5de6fa2fc",
+        "domain_key": "marketing",
+        "title": "Deterministic pre-publication quality gate",
+        "source": "research",
+        "product_state": "unchecked",
+        "stage": "proposed",
+        "turn": "builder",
+        "action": "Run \"Deterministic pre-publication quality gate\" past the front door and record what the app already does about it, in artifacts/capability/deterministic-pre-publication-quality-gate/00-chosen.md.",
+        "blocked_reason": null,
+        "artifact_path": "artifacts/capability/deterministic-pre-publication-quality-gate/00-chosen.md",
+        "proven_by_hand_at": null
+      },
+      {
+        "id": "fa17ab99-003f-4f24-b942-0816bc8ce338",
+        "domain_key": "marketing",
+        "title": "Outreach signal triage",
+        "source": "research",
+        "product_state": "unchecked",
+        "stage": "proposed",
+        "turn": "builder",
+        "action": "Run \"Outreach signal triage\" past the front door and record what the app already does about it, in artifacts/capability/outreach-signal-triage/00-chosen.md.",
+        "blocked_reason": null,
+        "artifact_path": "artifacts/capability/outreach-signal-triage/00-chosen.md",
+        "proven_by_hand_at": null
+      },
+      {
+        "id": "af918a64-36b6-4c31-a985-7acae594e6ed",
+        "domain_key": "marketing",
+        "title": "Platform-native reply drafting",
+        "source": "research",
+        "product_state": "unchecked",
+        "stage": "proposed",
+        "turn": "builder",
+        "action": "Run \"Platform-native reply drafting\" past the front door and record what the app already does about it, in artifacts/capability/platform-native-reply-drafting/00-chosen.md.",
+        "blocked_reason": null,
+        "artifact_path": "artifacts/capability/platform-native-reply-drafting/00-chosen.md",
+        "proven_by_hand_at": null
+      },
+      {
+        "id": "d2ef10da-1d48-49e6-9319-c7d6a2eed0dc",
+        "domain_key": "marketing",
+        "title": "Skool community question detection",
+        "source": "research",
+        "product_state": "unchecked",
+        "stage": "proposed",
+        "turn": "builder",
+        "action": "Run \"Skool community question detection\" past the front door and record what the app already does about it, in artifacts/capability/skool-community-question-detection/00-chosen.md.",
+        "blocked_reason": null,
+        "artifact_path": "artifacts/capability/skool-community-question-detection/00-chosen.md",
+        "proven_by_hand_at": null
+      }
+    ]
   },
   "owed_by_product": {
     "known": true,
