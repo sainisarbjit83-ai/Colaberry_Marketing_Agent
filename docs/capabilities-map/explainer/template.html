@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketing Agent Capabilities</title>
+<meta name="claude:search" content="A plain-English explainer of an AI marketing agent project and the 64 capabilities it could take on. A metro-map style picture shows each area of work as a coloured line with one station per capability, followed by the build path, autonomy ceilings and a searchable, filterable catalogue of every capability. Also called a capability map, capability catalogue or project overview.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm explainer for colleagues who know nothing about the project
+   IDEA a transit map: each area of work is a coloured line, each capability a station on it
+   PICTURE six thick lines with 64 stations, the fill of each station showing how built it is
+   COLOUR white ground, black ink, line colours red, blue, amber, green, black, magenta; night #0e1116
+   TYPE Figtree 800 for titles, Figtree for text
+   LAYOUT laptop: title and figures across the top, full-width map beneath; phone: title, map, figures stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111418,#eef1f4);--mute:light-dark(#5a636d,#9aa5b1);--rule:light-dark(#e3e6ea,#262c34);--panel:light-dark(#f5f6f8,#161b22);--red:#e6261f;--blue:light-dark(#0a5cff,#4d8bff);--amber:#ffb400;--green:#00a05a;--black:light-dark(#1b1f24,#c9d1d9);--mag:light-dark(#c2187a,#f0559f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:12px}
+h3{font-size:19px;line-height:1.25;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:18px;color:var(--ink);margin-top:14px}
+.mute{color:var(--mute)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:16px 20px}
+.fig b{display:block;font-size:clamp(30px,3.6vw,42px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.fig span{font-size:14px;color:var(--mute)}
+.map{margin-top:32px;border-top:3px solid var(--ink);padding-top:20px}
+.line{display:grid;grid-template-columns:13em minmax(0,1fr);align-items:center;gap:16px;padding:9px 0}
+.line .nm{font-weight:600;font-size:15px;line-height:1.25}
+.line .nm small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.track{position:relative;display:flex;flex-wrap:wrap;gap:8px;padding:6px 0}
+.track::before{content:"";position:absolute;left:0;right:0;top:50%;height:8px;margin-top:-4px;border-radius:4px;background:var(--c)}
+.st{position:relative;width:26px;height:26px;border-radius:50%;border:4px solid var(--c);background:var(--bg);padding:0;cursor:pointer;flex:none}
+.st.implemented{background:var(--c)}
+.st.partial{background:linear-gradient(90deg,var(--c) 50%,var(--bg) 50%)}
+.st.unknown{border-style:dashed}
+.st.h{border-radius:5px}
+.st:hover,.st:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;vertical-align:-4px;margin-right:6px;width:18px;height:18px;border:3px solid var(--black);border-radius:50%;background:var(--bg)}
+.legend i.f{background:var(--black)}.legend i.p{background:linear-gradient(90deg,var(--black) 50%,var(--bg) 50%)}.legend i.u{border-style:dashed}.legend i.s{border-radius:4px}
+.alt{background:var(--panel)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.off{margin-top:28px;border:2px solid var(--ink);border-radius:10px;padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--bg)}
+.off .sw{width:58px;height:32px;border-radius:16px;background:var(--rule);position:relative}
+.off .sw::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--mute)}
+.route{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:28px 0 8px}
+.route::before{content:"";position:absolute;left:10%;right:10%;top:17px;height:10px;border-radius:5px;background:var(--red)}
+.stop{position:relative;text-align:center;padding:0 6px}
+.stop .dot{width:44px;height:44px;margin:0 auto 10px;border-radius:50%;border:6px solid var(--red);background:var(--bg);display:grid;place-items:center;font-weight:800;font-size:14px}
+.stop.done .dot{background:var(--red);color:#fff}
+.stop.here .dot{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}
+.stop b{display:block;font-size:16px;line-height:1.2}
+.stop span{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.stop em{display:inline-block;margin-top:8px;font-style:normal;font-size:13px;font-weight:600;background:var(--amber);color:#111;border-radius:4px;padding:2px 8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:36px}
+.bars .row{display:grid;grid-template-columns:3em minmax(0,1fr) 2.5em;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.bars .bar{height:20px;border-radius:3px;background:var(--blue)}
+.bars .row b{text-align:right;font-variant-numeric:tabular-nums}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 22px}
+input[type=search],select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--rule);border-radius:8px;padding:9px 12px;min-height:44px}
+input[type=search]{flex:1 1 260px}
+input:focus-visible,select:focus-visible,.chip:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.chip{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:8px 14px;border-radius:22px;border:2px solid var(--c,var(--ink));background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--c,var(--ink));color:#fff}
+.chip.amb[aria-pressed=true]{color:#111}
+label.ck{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px}
+label.ck input{width:20px;height:20px}
+.count{font-size:14px;color:var(--mute);margin-bottom:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.card{border:1px solid var(--rule);border-radius:10px;padding:16px 18px;background:var(--bg);scroll-margin-top:20px}
+.card.flash{outline:3px solid var(--ink)}
+.card h3{display:flex;gap:10px;align-items:flex-start}
+.card h3 .st{width:20px;height:20px;border-width:3px;margin-top:1px;cursor:default}
+.card p{font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tag{font-size:13px;border-radius:4px;padding:2px 8px;background:var(--panel);white-space:nowrap}
+.tag.hu{background:color-mix(in srgb,var(--amber) 35%,var(--bg))}
+details summary{cursor:pointer;font-weight:600;font-size:14px;min-height:32px;display:flex;align-items:center}
+.more{font-size:14px;margin-top:8px}
+.more h4{margin:12px 0 4px;font-size:14px}
+.more ul{margin:0;padding-left:18px}
+.lad{border-left:4px solid var(--blue);padding-left:10px;margin:6px 0}
+.empty{padding:28px;text-align:center;border:1px dashed var(--rule);border-radius:10px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+.ok{font-weight:600;color:var(--green);white-space:nowrap}
+.wip{font-weight:600;white-space:nowrap}
+footer{font-size:14px;color:var(--mute)}
+footer p{max-width:none}
+@media(max-width:900px){.top,.two{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.line{grid-template-columns:minmax(0,1fr);gap:4px}.route{grid-template-columns:minmax(0,1fr);gap:18px}.route::before{left:21px;right:auto;top:10px;bottom:10px;width:10px;height:auto}.stop{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;text-align:left;align-items:start}.stop .dot{margin:0}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l) ": ";font-weight:600}}
+@media(prefers-reduced-motion:no-preference){.card.flash{transition:outline-color .6s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>What our AI marketing employee could do, and how far each part has come</h1>
+      <p class="lead">Colaberry is preparing an AI employee for its Marketing Intelligence &amp; Brand team. Its research lists 64 jobs, or capabilities, that this employee could take on. None of them is switched on yet: each has to be proven by people first.</p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+  <div class="map" aria-label="Map of all 64 capabilities by area">
+    <div id="map"></div>
+    <div class="legend">
+      <span><i class="f"></i>Code exists</span><span><i class="p"></i>Partly built</span><span><i></i>Not built yet</span><span><i class="u"></i>Unknown</span><span><i class="s"></i>Square: a person must always decide</span><span>Click any station to read about it</span>
+    </div>
+  </div>
+</div></header>
+
+<section class="band alt"><div class="wrap">
+  <h2>The project is about running real marketing, by hand first, then handing the safe parts to an agent</h2>
+  <div class="cols">
+    <div><h3>The problem</h3><p>Two brands need marketing that isn't happening. The Colaberry training brand has a presence that is inconsistent and largely unattended, with no running campaign. Ali's personal brand, which will carry a new YouTube initiative, doesn't exist in any organised form yet.</p></div>
+    <div><h3>The approach</h3><p>Run the campaigns by hand, well, before automating anything. Once the work has been done for real, it becomes clear which parts are worth automating and safe to give to the agent. The company brand and the personal brand stay separate, because they need a different voice, rhythm and proof.</p></div>
+    <div><h3>Who is involved</h3><p>Sohail Syed, Marketing Lead, is the person accountable for this area and approves what the agent may do. Ali set the challenge and decides what the agent is for. The builder does the research, runs the work by hand and builds the tools. The challenge calls the agent Ava.</p></div>
+  </div>
+  <div class="off" role="note">
+    <div class="sw" aria-hidden="true"></div>
+    <div><h3>Today the agent is switched off</h3><p class="mute" style="margin:0">Its platform record is disabled, set to the lowest level (observe only), with 0 tools granted. Every capability is approved at R0, meaning a person does the work. The page below is a plan and a map, not a list of things the agent already does.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Each capability earns its way to the agent in five stops</h2>
+  <p>The work is taken one capability at a time along the same route. The first one picked is <b>finding buying signals on public platforms</b>: spotting public posts where a business leader is asking the kind of question Colaberry answers.</p>
+  <div class="route" id="route"></div>
+  <div class="two">
+    <div>
+      <h3>Every capability has a ceiling</h3>
+      <p>Autonomy runs from R0, where a person does everything, up to R9, where the agent runs it alone and automatic checks supervise it. The ceiling is the most freedom a capability could ever be given, and it is set by risk: anything that publishes, spends or speaks for the brand is capped low. All 64 sit at R0 today.</p>
+      <p class="mute">The chart counts capabilities by their highest permitted level.</p>
+    </div>
+    <div class="bars" id="bars" aria-label="Capabilities by autonomy ceiling"></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="catalogue"><div class="wrap">
+  <h2>All 64 capabilities</h2>
+  <p>Each card says what the capability is for, in the platform's own words, plus how built it is and how much freedom it could get. Open a card for who uses it, what is blocking it and the steps it would climb.</p>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search, for example: LinkedIn, approval, attribution" aria-label="Search capabilities">
+    <select id="built" aria-label="Filter by build state"><option value="">Any build state</option><option value="implemented">Code exists</option><option value="partial">Partly built</option><option value="absent">Not built yet</option><option value="unknown">Unknown</option></select>
+    <label class="ck"><input type="checkbox" id="hum"> Only where a person must decide</label>
+  </div>
+  <div class="tools" id="chips" role="group" aria-label="Filter by area"></div>
+  <div class="count" id="count" aria-live="polite"></div>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>What this repository has delivered so far</h2>
+  <p>The capabilities above describe code on Colaberry's main platform. This project's own work is the research, a dashboard and one working demo.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Piece of work</th><th>What it is</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Work">Five research stories</td><td data-l="What">System classes, how an agent is put together, the role and its handover, the manager interview, three proposed tasks</td><td data-l="Status" class="ok">Verified</td></tr>
+      <tr><td data-l="Work">Legacy migration plan</td><td data-l="What">How existing marketing tools move under the agent's governance</td><td data-l="Status" class="ok">Verified</td></tr>
+      <tr><td data-l="Work">Command Center</td><td data-l="What">A dashboard of the plan, progress and autonomy ceilings, read from the platform's synced files</td><td data-l="Status" class="ok">Verified, 6 of 6 criteria</td></tr>
+      <tr><td data-l="Work">Social signal discovery demo</td><td data-l="What">A local working demo of the 13-part agent design: plan, search, rank, label, human review, memory and logs. Fictional records only; nothing is posted or sent</td><td data-l="Status" class="wip">Working demo, about 24 test files</td></tr>
+      <tr><td data-l="Work">Brand campaign research</td><td data-l="What">Research on the Colaberry brand and Ali's personal brand, with the open questions to answer before campaigns start</td><td data-l="Status" class="wip">Waiting on answers</td></tr>
+      <tr><td data-l="Work">Capability stories</td><td data-l="What">One story per capability; each becomes real work only when picked and agreed with the manager</td><td data-l="Status" class="wip">0 of 64 criteria passed</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<footer class="band alt"><div class="wrap">
+  <p><b>Where these facts come from.</b> The capability list, build states, ceilings and reasons come from the platform's synced file <code>.colaberry/agent-domain.json</code>; the plain-English purpose, users and blockers come from each capability's story in <code>docs/stories/</code>; progress comes from <code>.colaberry/progress.json</code>. Platform data last changed December 1, 2026, 6:41 PM CST.</p>
+  <p><b>Read with care.</b> "Code exists" means the platform reports code for it; it does not mean the capability works as intended or has been approved. Every requirement is still a draft awaiting the Marketing Lead's confirmation. The November 11 capability inventory counted 28 capabilities as needing a person's decision; the current platform file marks 20, and this page uses the current file. The grouping into six areas was made for this page and is not a platform category.</p>
+</div></footer>
+
+<script>
+{
+const CAPS=/*DATA*/[];
+const AREAS=[
+ {k:'signals',n:'Finding conversations',d:'Spot where buyers are talking',c:'var(--red)'},
+ {k:'outreach',n:'Replying and outreach',d:'Draft, check and send replies',c:'var(--blue)'},
+ {k:'content',n:'Content and brand',d:'Create, approve and publish',c:'var(--amber)',amb:1},
+ {k:'measure',n:'Planning and measurement',d:'Calendars, campaigns, results',c:'var(--green)'},
+ {k:'safety',n:'Safety and reliability',d:'Limits, health checks, guards',c:'var(--black)'},
+ {k:'intel',n:'Intelligence and learners',d:'News cards and learner journeys',c:'var(--mag)'}];
+const A=Object.fromEntries(AREAS.map(a=>[a.k,a]));
+const BUILT={implemented:'Code exists',partial:'Partly built',absent:'Not built yet',unknown:'Unknown'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const cnt=f=>CAPS.filter(f).length;
+const figs=[[CAPS.length,'capabilities researched'],[cnt(c=>c.built==='implemented'),'with code on the platform'],[cnt(c=>c.built==='partial'),'partly built'],[cnt(c=>c.built==='absent'||c.built==='unknown'),'not built or unknown'],[cnt(c=>c.human),'always need a person'],[0,'approved to act alone']];
+document.getElementById('figs').innerHTML=figs.map(([n,l])=>`<div class="fig"><b>${n}</b><span>${l}</span></div>`).join('');
+const station=c=>`<button class="st ${esc(c.built)}${c.human?' h':''}" style="--c:${A[c.area].c}" data-id="${esc(c.id)}" title="${esc(c.name)}: ${BUILT[c.built]||esc(c.built)}" aria-label="${esc(c.name)}, ${BUILT[c.built]||esc(c.built)}"></button>`;
+document.getElementById('map').innerHTML=AREAS.map(a=>{const cs=CAPS.filter(c=>c.area===a.k);return `<div class="line"><div class="nm">${a.n} <small>${cs.length} capabilities · ${a.d}</small></div><div class="track" style="--c:${a.c}">${cs.map(station).join('')}</div></div>`}).join('');
+const STOPS=[['L0','Choose','Pick the capability and scope it with the manager','done','Picked: 2 of 3 checks'],['L1','By hand','A person does the work for real and writes down how','here','In progress'],['L2','In the app','Do it through the existing marketing screens','',''],['L3','Request the tool','Ask for exactly the access the agent needs','',''],['L4','Agent, watched','The agent does it while a named person watches','','']];
+document.getElementById('route').innerHTML=STOPS.map(([l,t,d,s,e])=>`<div class="stop ${s}"><div class="dot">${l}</div><div><b>${t}</b><span>${d}</span>${e?`<em>${e}</em>`:''}</div></div>`).join('');
+const lv=[...new Set(CAPS.map(c=>c.ceil))].sort((a,b)=>+a.slice(1)-+b.slice(1));
+const mx=Math.max(...lv.map(l=>cnt(c=>c.ceil===l)));
+document.getElementById('bars').innerHTML=lv.map(l=>{const n=cnt(c=>c.ceil===l);return `<div class="row"><span>${l}</span><div class="bar" style="width:${n/mx*100}%"></div><b>${n}</b></div>`}).join('');
+const st={area:'',q:'',built:'',hum:false};
+const chips=document.getElementById('chips');
+chips.innerHTML=`<button class="chip" data-a="" aria-pressed="true">All areas</button>`+AREAS.map(a=>`<button class="chip${a.amb?' amb':''}" style="--c:${a.c}" data-a="${a.k}" aria-pressed="false">${a.n}</button>`).join('');
+const card=c=>`<article class="card" id="cap-${esc(c.id)}"><h3>${station(c).replace('<button','<span').replace('</button>','</span>')}<span>${esc(c.name)}</span></h3>
+<div class="tags"><span class="tag">${A[c.area].n}</span><span class="tag">${BUILT[c.built]||esc(c.built)}</span><span class="tag">Ceiling ${esc(c.ceil)}</span>${c.human?'<span class="tag hu">A person must decide</span>':''}</div>
+<p>${esc(c.outcome)}</p>
+<details><summary>More about this capability</summary><div class="more">
+${c.users?`<h4>Who uses it</h4><p>${esc(c.users)}</p>`:''}
+${c.why?`<h4>Why the ceiling is ${esc(c.ceil)}</h4><p>${esc(c.why)}</p>`:''}
+${c.ladder.length?`<h4>Steps it would climb</h4>${c.ladder.map(r=>`<div class="lad"><b>${esc(r.r)}:</b> ${esc(r.b)}<br><span class="mute">Proven when: ${esc(r.a)}</span></div>`).join('')}`:''}
+${c.blockers.length?`<h4>What is blocking it</h4><ul>${c.blockers.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:''}
+${c.tools.length?`<h4>Tools it would need</h4><p>${c.tools.map(esc).join(', ')}</p>`:''}
+<p class="mute">Platform id: marketing.${esc(c.id)} · Requirement: ${esc(c.valid)}</p></div></details></article>`;
+const render=()=>{const q=st.q.toLowerCase();const list=CAPS.filter(c=>(!st.area||c.area===st.area)&&(!st.built||c.built===st.built)&&(!st.hum||c.human)&&(!q||(c.name+' '+c.outcome+' '+c.id+' '+c.users).toLowerCase().includes(q)));
+ document.getElementById('count').textContent=`Showing ${list.length} of ${CAPS.length}`;
+ document.getElementById('cards').innerHTML=list.length?list.map(card).join(''):'<div class="empty">No capability matches. Try a shorter search or clear the filters.</div>';};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.area=b.dataset.a;chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();});
+document.getElementById('q').addEventListener('input',e=>{st.q=e.target.value;render();});
+document.getElementById('built').addEventListener('change',e=>{st.built=e.target.value;render();});
+document.getElementById('hum').addEventListener('change',e=>{st.hum=e.target.checked;render();});
+document.getElementById('map').addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;
+ Object.assign(st,{area:'',q:'',built:'',hum:false});document.getElementById('q').value='';document.getElementById('built').value='';document.getElementById('hum').checked=false;
+ chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.a==='')));render();
+ const el=document.getElementById('cap-'+b.dataset.id);if(!el)return;el.querySelector('details').open=true;el.classList.add('flash');
+ el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});setTimeout(()=>el.classList.remove('flash'),1600);});
+render();
+}
+</script>
+</body>
+</html>

@@ -13,6 +13,7 @@ could do, what it would need, and what stays with people.
 | [capability-inventory.md](capability-inventory.md) | Every capability, sorted into discovered, proposed, approved, built, tested, blocked and human-reserved |
 | [capability-to-tool-mapping.md](capability-to-tool-mapping.md) | Which tools each capability needs, its story, and its current status |
 | [human-approval-boundaries.md](human-approval-boundaries.md) | What a person must approve or do, and the governance rules already in force |
+| [explainer/index.html](explainer/index.html) | A plain-English, interactive page for anyone: project overview, a map of all 64 capabilities and a searchable catalogue. Rebuild after a platform sync with `node docs/capabilities-map/explainer/build.js` (edit `template.html`, never `index.html`) |
 
 ## Where the facts come from
 
