@@ -4,11 +4,11 @@
   "totals": {
     "stories_total": 79,
     "stories_verified": 7,
-    "stories_submitted": 1,
-    "stories_in_progress": 71,
+    "stories_submitted": 0,
+    "stories_in_progress": 72,
     "stories_not_started": 0,
     "criteria_total": 110,
-    "criteria_passed": 26,
+    "criteria_passed": 24,
     "points_awarded": 77
   },
   "stories": [
@@ -1840,8 +1840,8 @@
       "notes": "No criterion claimed. The 2026-12-07 pick (stored-signal-answers) is superseded: it was not on the board list, which was empty then and now holds four candidates. Ali says the choice is Sohail Syed's call. Sohail ranks quality gate, community triage, reply drafting. Waiting on Ali's answer and agreement with Sohail before recording the pick.",
       "updated_at": "2026-12-09T18:20:31.308Z",
       "verification": {
-        "state": "submitted",
-        "criteria_passed": 2,
+        "state": "in_progress",
+        "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
         "commit_sha": "b976dfbf645eeae4e4c107fdac110f1906966f87",
@@ -1849,7 +1849,9 @@
         "commit_at": "2026-12-07T11:56:17Z",
         "points_awarded": null,
         "outstanding": [
-          "One candidate was chosen from a list of four, and the record names which of the four sources it came from."
+          "One candidate was chosen from a list of four, and the record names which of the four sources it came from.",
+          "The choice is written down with one paragraph saying why this one before the other three.",
+          "The candidate was run past the product front door and the answer is recorded as one of in_app, partly, api_only or not_built, with the feature it matched when it matched one."
         ]
       }
     },

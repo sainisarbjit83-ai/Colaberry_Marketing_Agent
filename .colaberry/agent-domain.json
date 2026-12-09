@@ -2398,8 +2398,8 @@
       "stories": 79,
       "checked": 79,
       "verified": 7,
-      "awaiting_criteria": 71,
-      "outstanding_criteria": 84
+      "awaiting_criteria": 72,
+      "outstanding_criteria": 86
     },
     "stories": [
       {
@@ -3495,15 +3495,17 @@
         "story_id": "marketing.CAP.social_signal_discovery.L0-CHOOSE",
         "title": "Public-platform buying-signal discovery · 0.1 · pick one from the list",
         "status": "in_progress",
-        "verification_state": "submitted",
+        "verification_state": "in_progress",
         "verified": false,
-        "criteria_passed": 2,
+        "criteria_passed": 0,
         "criteria_total": 3,
         "reasons": [
-          "2 of 3 acceptance criteria are marked as passing. Outstanding: One candidate was chosen from a list of four, and the record names which of the four sources it came from."
+          "None of the 3 acceptance criteria are marked as passing yet."
         ],
         "outstanding": [
-          "One candidate was chosen from a list of four, and the record names which of the four sources it came from."
+          "One candidate was chosen from a list of four, and the record names which of the four sources it came from.",
+          "The choice is written down with one paragraph saying why this one before the other three.",
+          "The candidate was run past the product front door and the answer is recorded as one of in_app, partly, api_only or not_built, with the feature it matched when it matched one."
         ],
         "commit_sha": "b976dfbf645eeae4e4c107fdac110f1906966f87"
       },
