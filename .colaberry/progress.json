@@ -1825,11 +1825,11 @@
         },
         {
           "text": "The choice is written down with one paragraph saying why this one before the other three.",
-          "passed": true
+          "passed": false
         },
         {
           "text": "The candidate was run past the product front door and the answer is recorded as one of in_app, partly, api_only or not_built, with the feature it matched when it matched one.",
-          "passed": true
+          "passed": false
         }
       ],
       "files_touched": [
@@ -1837,8 +1837,8 @@
         "docs/stories/marketing.CAP.social_signal_discovery.L0-CHOOSE.md"
       ],
       "tests_added": [],
-      "notes": "Chosen: stored-signal-answers (source: research). Front door: api_only, matched GET /api/admin/openclaw/signals (no screen calls it, no topic matching); next stage L0-ASK-FOR-A-SCREEN. Criterion 1 left false: the marketing candidate list is empty, and only research and owner (Ali) have candidates; manager (Sohail) and suggested have none.",
-      "updated_at": "2026-12-07T11:55:54.807Z",
+      "notes": "No criterion claimed. The 2026-12-07 pick (stored-signal-answers) is superseded: it was not on the board list, which was empty then and now holds four candidates. Ali says the choice is Sohail Syed's call. Sohail ranks quality gate, community triage, reply drafting. Waiting on Ali's answer and agreement with Sohail before recording the pick.",
+      "updated_at": "2026-12-09T18:20:31.308Z",
       "verification": {
         "state": "submitted",
         "criteria_passed": 2,

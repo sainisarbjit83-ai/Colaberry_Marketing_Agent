@@ -37,15 +37,21 @@ step (see the managed block in CLAUDE.md). Ticking something you have not
 actually met only misleads you.
 
 - [ ] One candidate was chosen from a list of four, and the record names which of the four sources it came from.
-- [x] The choice is written down with one paragraph saying why this one before the other three.
-- [x] The candidate was run past the product front door and the answer is recorded as one of in_app, partly, api_only or not_built, with the feature it matched when it matched one.
+- [ ] The choice is written down with one paragraph saying why this one before the other three.
+- [ ] The candidate was run past the product front door and the answer is recorded as one of in_app, partly, api_only or not_built, with the feature it matched when it matched one.
 
 When every box above is ticked, stop and show the demo.
 
-## What was found (2026-12-07)
+## Where this stands (2026-12-09)
 
-Full record: [`artifacts/capability/stored-signal-answers/00-chosen.md`](../../artifacts/capability/stored-signal-answers/00-chosen.md).
+**No box is ticked. The pick is waiting on Ali and Sohail.**
 
-- **Chosen:** answer "where are buyers talking about *X*?" from stored `openclaw_signals` rows, citing row ids, with no scan. **Source:** `research` (the evidence audit's proposed R2 path).
-- **Front door:** `api_only`. **Matched feature:** `GET /api/admin/openclaw/signals` (and `/:id`). No screen calls it, and it has no topic matching. Next stage: `L0-ASK-FOR-A-SCREEN`, not the scope sheet.
-- **Box 1 stays unticked:** the platform's `marketing` candidate list is empty. Only two of the four sources have a candidate: `research`, and Ali (`owner`). Sohail (`manager`) and `suggested` have none. The choice wasn't made from a list of four, so it isn't claimed.
+- The 2026-12-07 pick, "stored-signal-answers", is **superseded**. It was never on the board's list, which was empty at the time. Record: [`artifacts/capability/stored-signal-answers/00-chosen.md`](../../artifacts/capability/stored-signal-answers/00-chosen.md).
+- The board's `marketing` list now holds four candidates. The platform labels all four `research`:
+  1. Deterministic pre-publication quality gate
+  2. Outreach signal triage
+  3. Platform-native reply drafting
+  4. Skool community question detection
+- Ali (reply to Sarbjit's 2026-12-01 email): the direction is **Sohail Syed's call**. Agree the first three single tasks with him, in order. A single task is one input, one output, one judgment, no branching.
+- Sohail's proposal (2026-12-03) ranks: (1) content quality checks, which is candidate 1; (2) community lead identification and triage, which covers candidates 4 and 2; (3) social reply drafting, which is candidate 3. His #2 combines two board candidates, so it still needs narrowing to one.
+- Open: Sarbjit has asked Ali whether these three can be used for L0-CHOOSE as they are. Once Ali answers and the three are agreed with Sohail, record the pick at that candidate's `artifacts/capability/<slug>/00-chosen.md`, with its front-door answer.

@@ -1,5 +1,15 @@
 # 00 · Chosen: answer "where are buyers talking about this?" from stored signals
 
+> **SUPERSEDED on 2026-12-09. This is not the stage-1 pick.** This candidate was never on the
+> board's list. When it was written, the `marketing` candidate list was empty. It has since been
+> filled with four candidates: Deterministic pre-publication quality gate, Outreach signal triage,
+> Platform-native reply drafting, and Skool community question detection. Ali has said the choice is
+> Sohail Syed's call. Sohail's proposal (December 3, 2026) ranks the quality gate first, community
+> triage second and reply drafting third. The pick is waiting on Ali's answer and on agreement with
+> Sohail. The front-door finding below (`api_only` for stored-signal reads) is still accurate as
+> research, but it doesn't count toward L0-CHOOSE.
+
+
 **Capability:** `marketing.social_signal_discovery` (Public-platform buying-signal discovery)
 **Story:** `marketing.CAP.social_signal_discovery.L0-CHOOSE` · **Stage:** 1 of 8 (`proposed`)
 **Accountable human:** Sohail Syed · **Builder:** Sarbjit Kaur, with Claude Code · **Date:** 2026-12-07
