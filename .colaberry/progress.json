@@ -1821,24 +1821,25 @@
       "criteria": [
         {
           "text": "One candidate was chosen from a list of four, and the record names which of the four sources it came from.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "The choice is written down with one paragraph saying why this one before the other three.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "The candidate was run past the product front door and the answer is recorded as one of in_app, partly, api_only or not_built, with the feature it matched when it matched one.",
-          "passed": false
+          "passed": true
         }
       ],
       "files_touched": [
+        "artifacts/capability/deterministic-pre-publication-quality-gate/00-chosen.md",
         "artifacts/capability/stored-signal-answers/00-chosen.md",
         "docs/stories/marketing.CAP.social_signal_discovery.L0-CHOOSE.md"
       ],
       "tests_added": [],
-      "notes": "No criterion claimed. The 2026-12-07 pick (stored-signal-answers) is superseded: it was not on the board list, which was empty then and now holds four candidates. Ali says the choice is Sohail Syed's call. Sohail ranks quality gate, community triage, reply drafting. Waiting on Ali's answer and agreement with Sohail before recording the pick.",
-      "updated_at": "2026-12-09T18:20:31.308Z",
+      "notes": "Chosen: Deterministic pre-publication quality gate (board source: research), ranked first by Sohail Syed and approved by Ali. Front door: partly, matched the OpenClaw quality gate (evaluateResponseQuality): outreach replies only, approve/reject only, no screen for verdicts. Next: L0-ASK-FOR-A-SCREEN. The earlier stored-signal-answers pick is superseded.",
+      "updated_at": "2026-12-15T16:36:18.374Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
