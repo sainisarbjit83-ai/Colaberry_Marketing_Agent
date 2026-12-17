@@ -1833,13 +1833,14 @@
         }
       ],
       "files_touched": [
+        "artifacts/capability/platform-native-reply-drafting/00-chosen.md",
         "artifacts/capability/deterministic-pre-publication-quality-gate/00-chosen.md",
         "artifacts/capability/stored-signal-answers/00-chosen.md",
         "docs/stories/marketing.CAP.social_signal_discovery.L0-CHOOSE.md"
       ],
       "tests_added": [],
-      "notes": "Chosen: Deterministic pre-publication quality gate (board source: research), ranked first by Sohail Syed and approved by Ali. Front door: partly, matched the OpenClaw quality gate (evaluateResponseQuality): outreach replies only, approve/reject only, no screen for verdicts. Next: L0-ASK-FOR-A-SCREEN. The earlier stored-signal-answers pick is superseded.",
-      "updated_at": "2026-12-15T16:36:18.374Z",
+      "notes": "Chosen: Platform-native reply drafting (board source: research), by Ali's ruling on change request 9c19a14b (2026-12-15), replacing the earlier quality-gate pick. Front door: in_app, matched the OpenClaw content response agent (runOpenclawContentResponseAgent), reviewed in the Outreach tab Task Queue with Approve/Reject. Approve queues a real post: no Approve until Sohail confirms Auto-Post is off. Next: L2-IN-THE-APP. The quality-gate and stored-signal-answers picks are superseded.",
+      "updated_at": "2026-12-17T17:06:21.148Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

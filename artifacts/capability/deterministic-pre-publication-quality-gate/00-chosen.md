@@ -1,5 +1,11 @@
 # 00 · Chosen: Deterministic pre-publication quality gate
 
+> **SUPERSEDED on 2026-12-17. This is no longer the stage-1 pick.** Ali ruled on change request
+> `9c19a14b-275d-4b76-8809-ec24fce1cd53` (12:24 PM CST on 2026-12-15): pick Platform-native reply
+> drafting instead. "This replaces the earlier order; the quality gate comes later." The current
+> pick is [`platform-native-reply-drafting/00-chosen.md`](../platform-native-reply-drafting/00-chosen.md).
+> The front-door finding below (`partly`) is still accurate as research, for when the gate's turn comes.
+
 **Story:** `marketing.CAP.social_signal_discovery.L0-CHOOSE` · **Stage:** 1 of 8 (`proposed`)
 **Candidate:** "Deterministic pre-publication quality gate" (board id `b7cac1b6-0e58-4b8e-9a98-37d5de6fa2fc`)
 **Matrix capability:** `marketing.outreach_quality_gate` (implementation state: `partial`)

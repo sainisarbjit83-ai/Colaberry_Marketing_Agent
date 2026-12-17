@@ -42,7 +42,16 @@ actually met only misleads you.
 
 When every box above is ticked, stop and show the demo.
 
-## Result (2026-12-15)
+## Result (2026-12-17)
+
+Full record: [`artifacts/capability/platform-native-reply-drafting/00-chosen.md`](../../artifacts/capability/platform-native-reply-drafting/00-chosen.md).
+
+- **Chosen:** Platform-native reply drafting, from the board's list of four (the board's source label is `research`). Ali ruled on change request `9c19a14b-275d-4b76-8809-ec24fce1cd53` (12:24 PM CST on 2026-12-15): pick reply drafting, and the quality gate comes later. This replaces the earlier order (quality checks, question detection, reply drafting).
+- **Front door:** `in_app`. **Matched feature:** the OpenClaw content response agent (`runOpenclawContentResponseAgent`, `openclawContentResponseAgent.ts:21`), which writes drafts, reviewed in the Outreach tab's Task Queue with Approve and Reject buttons (`TaskQueueSubTab.tsx:301-316`).
+- **Safety:** Approve queues a real post (`openclawRoutes.ts:336-361`). Don't click Approve on any draft until Sohail confirms Auto-Post is off (Ali). Reject drops the signal, so it isn't a test click either.
+- **Next:** stage 4, `L2-IN-THE-APP`: use the existing screen on real drafts and record it in `30-tested-the-screen.md`.
+
+## Earlier result (2026-12-15, superseded)
 
 Full record: [`artifacts/capability/deterministic-pre-publication-quality-gate/00-chosen.md`](../../artifacts/capability/deterministic-pre-publication-quality-gate/00-chosen.md).
 
