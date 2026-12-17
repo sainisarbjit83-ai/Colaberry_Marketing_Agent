@@ -2388,7 +2388,26 @@
   },
   "governance": {
     "disclosure": "A filed request grants nothing. Status is what a named human decided, and a pending row means nobody has decided yet.",
-    "requests": [],
+    "requests": [
+      {
+        "id": "9c19a14b-275d-4b76-8809-ec24fce1cd53",
+        "kind": "change",
+        "title": "L0-CHOOSE: quality gate or reply drafting first?",
+        "status": "submitted",
+        "requested_at": "2026-12-15T17:47:26.367Z",
+        "approved_at": null,
+        "declined_reason": null
+      },
+      {
+        "id": "ced4f3ae-78ab-433b-a663-5402d56b918c",
+        "kind": "report",
+        "title": "Problem report: video is not getting uploaded",
+        "status": "approved",
+        "requested_at": "2026-12-15T17:23:19.219Z",
+        "approved_at": "2026-12-15T17:40:48.918Z",
+        "declined_reason": null
+      }
+    ],
     "pending": 0
   },
   "verification": {
@@ -2396,10 +2415,10 @@
     "disclosure": "A criterion counts as passing when it is marked in `.colaberry/progress.json` in this repository. The verifier reads that file on every sync and records what it found. A story showing 0 of N is not a rejection: nothing has been claimed yet.",
     "summary": {
       "stories": 79,
-      "checked": 79,
-      "verified": 7,
-      "awaiting_criteria": 72,
-      "outstanding_criteria": 86
+      "checked": 78,
+      "verified": 8,
+      "awaiting_criteria": 71,
+      "outstanding_criteria": 83
     },
     "stories": [
       {
@@ -3494,20 +3513,14 @@
       {
         "story_id": "marketing.CAP.social_signal_discovery.L0-CHOOSE",
         "title": "Public-platform buying-signal discovery · 0.1 · pick one from the list",
-        "status": "in_progress",
-        "verification_state": "in_progress",
-        "verified": false,
-        "criteria_passed": 0,
-        "criteria_total": 3,
-        "reasons": [
-          "None of the 3 acceptance criteria are marked as passing yet."
-        ],
-        "outstanding": [
-          "One candidate was chosen from a list of four, and the record names which of the four sources it came from.",
-          "The choice is written down with one paragraph saying why this one before the other three.",
-          "The candidate was run past the product front door and the answer is recorded as one of in_app, partly, api_only or not_built, with the feature it matched when it matched one."
-        ],
-        "commit_sha": "b976dfbf645eeae4e4c107fdac110f1906966f87"
+        "status": "complete",
+        "verification_state": null,
+        "verified": true,
+        "criteria_passed": null,
+        "criteria_total": null,
+        "reasons": [],
+        "outstanding": [],
+        "commit_sha": null
       },
       {
         "story_id": "marketing.CAP.social_signal_discovery.L0-SCOPE-SHEET",

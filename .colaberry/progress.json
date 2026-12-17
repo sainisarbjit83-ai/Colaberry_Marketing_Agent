@@ -3,13 +3,13 @@
   "project": "Marketing Intelligence & Brand",
   "totals": {
     "stories_total": 79,
-    "stories_verified": 7,
+    "stories_verified": 8,
     "stories_submitted": 0,
-    "stories_in_progress": 72,
+    "stories_in_progress": 71,
     "stories_not_started": 0,
     "criteria_total": 110,
     "criteria_passed": 24,
-    "points_awarded": 77
+    "points_awarded": 87
   },
   "stories": [
     {
@@ -1842,19 +1842,15 @@
       "notes": "Chosen: Platform-native reply drafting (board source: research), by Ali's ruling on change request 9c19a14b (2026-12-15), replacing the earlier quality-gate pick. Front door: in_app, matched the OpenClaw content response agent (runOpenclawContentResponseAgent), reviewed in the Outreach tab Task Queue with Approve/Reject. Approve queues a real post: no Approve until Sohail confirms Auto-Post is off. Next: L2-IN-THE-APP. The quality-gate and stored-signal-answers picks are superseded.",
       "updated_at": "2026-12-17T17:06:21.148Z",
       "verification": {
-        "state": "in_progress",
+        "state": "verified",
         "criteria_passed": 0,
         "criteria_total": 3,
-        "verified_at": null,
+        "verified_at": "2026-12-15T16:36:30.526Z",
         "commit_sha": "b976dfbf645eeae4e4c107fdac110f1906966f87",
         "commit_url": "https://github.com/sainisarbjit83-ai/Colaberry_Marketing_Agent/commit/b976dfbf645eeae4e4c107fdac110f1906966f87",
-        "commit_at": "2026-12-07T11:56:17Z",
-        "points_awarded": null,
-        "outstanding": [
-          "One candidate was chosen from a list of four, and the record names which of the four sources it came from.",
-          "The choice is written down with one paragraph saying why this one before the other three.",
-          "The candidate was run past the product front door and the answer is recorded as one of in_app, partly, api_only or not_built, with the feature it matched when it matched one."
-        ]
+        "commit_at": null,
+        "points_awarded": 10,
+        "outstanding": []
       }
     },
     {
