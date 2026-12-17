@@ -8,7 +8,7 @@
     "stories_in_progress": 71,
     "stories_not_started": 0,
     "criteria_total": 110,
-    "criteria_passed": 24,
+    "criteria_passed": 27,
     "points_awarded": 87
   },
   "stories": [
@@ -1843,12 +1843,12 @@
       "updated_at": "2026-12-17T17:06:21.148Z",
       "verification": {
         "state": "verified",
-        "criteria_passed": 0,
+        "criteria_passed": 3,
         "criteria_total": 3,
         "verified_at": "2026-12-15T16:36:30.526Z",
         "commit_sha": "b976dfbf645eeae4e4c107fdac110f1906966f87",
         "commit_url": "https://github.com/sainisarbjit83-ai/Colaberry_Marketing_Agent/commit/b976dfbf645eeae4e4c107fdac110f1906966f87",
-        "commit_at": null,
+        "commit_at": "2026-12-07T11:56:17Z",
         "points_awarded": 10,
         "outstanding": []
       }
