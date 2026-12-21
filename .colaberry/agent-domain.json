@@ -2416,9 +2416,9 @@
     "summary": {
       "stories": 79,
       "checked": 79,
-      "verified": 8,
-      "awaiting_criteria": 71,
-      "outstanding_criteria": 83
+      "verified": 9,
+      "awaiting_criteria": 70,
+      "outstanding_criteria": 81
     },
     "stories": [
       {
@@ -3544,20 +3544,14 @@
       {
         "story_id": "marketing.CAP.social_signal_discovery.L1-BY-HAND",
         "title": "Public-platform buying-signal discovery · 1 · do it by hand",
-        "status": "in_progress",
-        "verification_state": "in_progress",
-        "verified": false,
-        "criteria_passed": 0,
+        "status": "complete",
+        "verification_state": "verified",
+        "verified": true,
+        "criteria_passed": 2,
         "criteria_total": 2,
-        "reasons": [
-          "None of the 2 acceptance criteria are marked as passing yet.",
-          "No commit in the repo names marketing.CAP.social_signal_discovery.L1-BY-HAND and changes a file. Commit your work with a `Story: marketing.CAP.social_signal_discovery.L1-BY-HAND` trailer (or marketing.CAP.social_signal_discovery.L1-BY-HAND in the subject line) and push."
-        ],
-        "outstanding": [
-          "The capability was performed end to end by hand, producing its real outcome on real inputs.",
-          "A run log exists recording the date, the elapsed time, each step actually performed, every judgment call made, and at least one way the recorded workflow differed from what the work was really like."
-        ],
-        "commit_sha": null
+        "reasons": [],
+        "outstanding": [],
+        "commit_sha": "910d232e0afdb5b937e1c622e211b86169f3e1fb"
       },
       {
         "story_id": "marketing.CAP.social_signal_discovery.L2-IN-THE-APP",

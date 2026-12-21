@@ -3,13 +3,13 @@
   "project": "Marketing Intelligence & Brand",
   "totals": {
     "stories_total": 79,
-    "stories_verified": 8,
+    "stories_verified": 9,
     "stories_submitted": 0,
-    "stories_in_progress": 71,
+    "stories_in_progress": 70,
     "stories_not_started": 0,
     "criteria_total": 110,
-    "criteria_passed": 27,
-    "points_awarded": 87
+    "criteria_passed": 29,
+    "points_awarded": 97
   },
   "stories": [
     {
@@ -1913,18 +1913,15 @@
       "notes": "Done by hand for Platform-native reply drafting (the L0-CHOOSE pick by Ali's ruling), not the buying-signal discovery workflow the story text describes. One real signal (Reddit r/AiAutomations) found and answered by hand, 0 posted. Hacker News and Dev.to searched, no signal. Product queue had 0 drafts to compare. Run log: artifacts/capability/platform-native-reply-drafting/40-doing-it-by-hand.md.",
       "updated_at": "2026-12-21T16:06:21.011Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 2,
         "criteria_total": 2,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "The capability was performed end to end by hand, producing its real outcome on real inputs.",
-          "A run log exists recording the date, the elapsed time, each step actually performed, every judgment call made, and at least one way the recorded workflow differed from what the work was really like."
-        ]
+        "verified_at": "2026-12-21T16:10:45.881Z",
+        "commit_sha": "910d232e0afdb5b937e1c622e211b86169f3e1fb",
+        "commit_url": "https://github.com/sainisarbjit83-ai/Colaberry_Marketing_Agent/commit/910d232e0afdb5b937e1c622e211b86169f3e1fb",
+        "commit_at": "2026-12-21T16:10:33Z",
+        "points_awarded": 10,
+        "outstanding": []
       }
     },
     {
