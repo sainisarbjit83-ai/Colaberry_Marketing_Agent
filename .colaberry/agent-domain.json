@@ -2390,6 +2390,15 @@
     "disclosure": "A filed request grants nothing. Status is what a named human decided, and a pending row means nobody has decided yet.",
     "requests": [
       {
+        "id": "6dbbdb52-9e69-446e-9392-4f260d3d273d",
+        "kind": "change",
+        "title": "Require Manual Approval isn't checked; Reddit drafts may auto-post",
+        "status": "declined",
+        "requested_at": "2026-12-21T16:23:09.577Z",
+        "approved_at": "2026-12-21T17:20:39.614Z",
+        "declined_reason": "Start with something basic.  This is more advanced.  There is so much functionality built into the Marketing app.  You guys should focus on replacing the app he's using to send out all his updates.  You should be involved in that process as well."
+      },
+      {
         "id": "9c19a14b-275d-4b76-8809-ec24fce1cd53",
         "kind": "change",
         "title": "L0-CHOOSE: quality gate or reply drafting first?",
