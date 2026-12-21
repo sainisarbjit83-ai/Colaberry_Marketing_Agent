@@ -130,7 +130,18 @@ the same criteria out of `.colaberry/progress.json`, which Claude Code keeps in
 step (see the managed block in CLAUDE.md). Ticking something you have not
 actually met only misleads you.
 
-- [ ] The capability was performed end to end by hand, producing its real outcome on real inputs.
-- [ ] A run log exists recording the date, the elapsed time, each step actually performed, every judgment call made, and at least one way the recorded workflow differed from what the work was really like.
+- [x] The capability was performed end to end by hand, producing its real outcome on real inputs.
+- [x] A run log exists recording the date, the elapsed time, each step actually performed, every judgment call made, and at least one way the recorded workflow differed from what the work was really like.
 
 When every box above is ticked, stop and show the demo.
+
+## Result (2026-12-21)
+
+Run log: [`artifacts/capability/platform-native-reply-drafting/40-doing-it-by-hand.md`](../../artifacts/capability/platform-native-reply-drafting/40-doing-it-by-hand.md).
+
+- **Done by hand for Platform-native reply drafting**, the L0-CHOOSE pick by Ali's ruling of 2026-12-15. The workflow text above describes buying-signal discovery; this run follows Ali's direction instead.
+- **Real input, real outcome:** one real buyer question (Reddit, r/AiAutomations) found, read in full, and answered by hand under the platform's rules. **Nothing was posted.**
+- **Searched with no signal:** Hacker News (about 20 min) and Dev.to.
+- **Product:** the Outreach Task Queue had 0 drafts on 2026-12-17, so there was no product draft to compare against.
+- **Key finding:** finding a real signal is the slow, judgment-heavy part (1 in 8 on Reddit, 0 elsewhere). The sign-off and link rules are the mechanical part.
+- **Next:** step 2, `L2-IN-THE-APP`.
