@@ -2424,10 +2424,10 @@
     "disclosure": "A criterion counts as passing when it is marked in `.colaberry/progress.json` in this repository. The verifier reads that file on every sync and records what it found. A story showing 0 of N is not a rejection: nothing has been claimed yet.",
     "summary": {
       "stories": 79,
-      "checked": 79,
-      "verified": 9,
-      "awaiting_criteria": 70,
-      "outstanding_criteria": 81
+      "checked": 78,
+      "verified": 10,
+      "awaiting_criteria": 69,
+      "outstanding_criteria": 79
     },
     "stories": [
       {
@@ -3565,19 +3565,13 @@
       {
         "story_id": "marketing.CAP.social_signal_discovery.L2-IN-THE-APP",
         "title": "Public-platform buying-signal discovery · 2 · do it in the app",
-        "status": "in_progress",
-        "verification_state": "in_progress",
-        "verified": false,
-        "criteria_passed": 0,
-        "criteria_total": 2,
-        "reasons": [
-          "None of the 2 acceptance criteria are marked as passing yet.",
-          "No commit in the repo names marketing.CAP.social_signal_discovery.L2-IN-THE-APP and changes a file. Commit your work with a `Story: marketing.CAP.social_signal_discovery.L2-IN-THE-APP` trailer (or marketing.CAP.social_signal_discovery.L2-IN-THE-APP in the subject line) and push."
-        ],
-        "outstanding": [
-          "The same outcome was produced a second time using only the product, with no agent, no script and no direct database edit -- or the exact step that made this impossible is written down as a named gap.",
-          "The app route was compared against the step 1 run log, and every difference between them is recorded."
-        ],
+        "status": "complete",
+        "verification_state": null,
+        "verified": true,
+        "criteria_passed": null,
+        "criteria_total": null,
+        "reasons": [],
+        "outstanding": [],
         "commit_sha": null
       },
       {

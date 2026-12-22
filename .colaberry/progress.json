@@ -3,13 +3,13 @@
   "project": "Marketing Intelligence & Brand",
   "totals": {
     "stories_total": 79,
-    "stories_verified": 9,
+    "stories_verified": 10,
     "stories_submitted": 0,
-    "stories_in_progress": 70,
+    "stories_in_progress": 69,
     "stories_not_started": 0,
     "criteria_total": 110,
     "criteria_passed": 29,
-    "points_awarded": 97
+    "points_awarded": 107
   },
   "stories": [
     {
@@ -1945,18 +1945,15 @@
       "notes": "Recorded as a named gap, not run. Submitting the step-1 Reddit signal via AI outreach > LinkedIn Tools could auto-approve and queue a post (Require Manual Approval is not read by the drafting step). Change request 6dbbdb52 to fix it was declined by Ali on 2026-12-21; nothing was submitted. Gap and step-1 comparison in 30-tested-the-screen.md.",
       "updated_at": "2026-12-22T17:00:00Z",
       "verification": {
-        "state": "in_progress",
+        "state": "verified",
         "criteria_passed": 0,
         "criteria_total": 2,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
+        "verified_at": "2026-12-22T16:26:46.582Z",
+        "commit_sha": "ec19923b7a45cfd744038cf921d5b3f12a9c3c1c",
+        "commit_url": "https://github.com/sainisarbjit83-ai/Colaberry_Marketing_Agent/commit/ec19923b7a45cfd744038cf921d5b3f12a9c3c1c",
         "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "The same outcome was produced a second time using only the product, with no agent, no script and no direct database edit -- or the exact step that made this impossible is written down as a named gap.",
-          "The app route was compared against the step 1 run log, and every difference between them is recorded."
-        ]
+        "points_awarded": 10,
+        "outstanding": []
       }
     },
     {
